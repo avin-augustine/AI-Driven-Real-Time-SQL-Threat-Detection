@@ -1,0 +1,190 @@
+{% load static %}
+
+<style>
+	#colorlib-footer {
+		background: #000000;
+		color: #0b0606;
+		padding-top: 60px;
+		padding-bottom: 20px;
+		font-family: "Montserrat", Arial, sans-serif;
+	}
+
+	#colorlib-footer h4 {
+		color: #080404;
+		font-size: 16px;
+		text-transform: uppercase;
+		letter-spacing: 1px;
+		margin-bottom: 20px;
+		font-weight: 600;
+	}
+
+	#colorlib-footer a {
+		color: #0c0606;
+		text-decoration: none;
+		transition: 0.3s;
+	}
+
+	#colorlib-footer a:hover {
+		color: #32514d;
+		/* Matching the theme gradient color */
+		padding-left: 5px;
+	}
+
+	.footer-links li {
+		margin-bottom: 12px;
+		list-style: none;
+	}
+
+	.footer-links {
+		padding: 0;
+		margin: 0;
+	}
+
+	.social-icons a {
+		display: inline-block;
+		width: 35px;
+		height: 35px;
+		background: rgba(255, 255, 255, 0.1);
+		color: #110808 !important;
+		text-align: center;
+		line-height: 35px;
+		border-radius: 50%;
+		margin-right: 10px;
+		transition: all 0.3s;
+		padding-left: 0 !important;
+	}
+
+	.social-icons a:hover {
+		background: #80D0C7;
+		transform: translateY(-3px);
+	}
+
+	.copy {
+		margin-top: 60px;
+		padding-top: 20px;
+		border-top: 1px solid rgba(255, 255, 255, 0.1);
+		font-size: 14px;
+	}
+
+	.contact-info li {
+		list-style: none;
+		margin-bottom: 10px;
+		display: flex;
+		align-items: flex-start;
+	}
+
+	.contact-info i {
+		margin-right: 10px;
+		color: #80D0C7;
+		margin-top: 5px;
+	}
+</style>
+
+<footer id="colorlib-footer" role="contentinfo">
+	<div class="container">
+		<div class="row row-pb-md">
+			<div class="col-md-3">
+				<h4>About ToyCarzz</h4>
+				<p>We provide the best quality ToyCarzz for men and women. Experience comfort and style with our premium
+					collection.</p>
+				<div class="social-icons mt-3">
+					<a href="#"><i class="fa fa-facebook"></i></a>
+					<a href="#"><i class="fa fa-twitter"></i></a>
+					<a href="#"><i class="fa fa-instagram"></i></a>
+					<a href="#"><i class="fa fa-linkedin"></i></a>
+				</div>
+			</div>
+
+			<div class="col-md-3">
+				<h4>Shop</h4>
+				<ul class="footer-links">
+					<li><a href="{% url 'home' %}">Home</a></li>
+					<li><a href="{% url 'men' %}">Men's Collection</a></li>
+					<li><a href="{% url 'women' %}">Women's Collection</a></li>
+					<li><a href="#">New Arrivals</a></li>
+					<li><a href="#">Best Sellers</a></li>
+				</ul>
+			</div>
+
+			<div class="col-md-3">
+				<h4>Customer Support</h4>
+				<ul class="footer-links">
+					<li><a href="{% url 'cart' %}">Shopping Cart</a></li>
+					<li><a href="{% url 'viewuserpayment' %}">My Payments</a></li>
+					<li><a href="{% url 'adduserfeedback' %}">Feedback</a></li>
+					<li><a href="#">Order Tracking</a></li>
+					<li><a href="#">Contact Us</a></li>
+				</ul>
+			</div>
+
+			<div class="col-md-3">
+				<h4>Contact Info</h4>
+				<ul class="contact-info p-0 m-0">
+					<li>
+						<i class="fa fa-map-marker"></i>
+						<span>291 South 21th Street, <br> Suite 721 New York NY 10016</span>
+					</li>
+					<li>
+						<i class="fa fa-phone"></i>
+						<span>+ 1235 2355 98</span>
+					</li>
+					<li>
+						<i class="fa fa-envelope"></i>
+						<span>info@yoursite.com</span>
+					</li>
+				</ul>
+			</div>
+		</div>
+
+		<div class="copy">
+			<div class="row">
+				<div class="col-sm-12 text-center">
+					<p>
+						<span class="d-block mb-2">
+							Copyright &copy;
+							<script>document.write(new Date().getFullYear());</script> All rights reserved | This
+							template is made with <i class="fa fa-heart text-danger" aria-hidden="true"></i> by <a
+								href="https://colorlib.com" target="_blank" style="color: #120909;">Colorlib</a>
+						</span>
+						<span class="block text-muted">Demo Images: <a href="http://unsplash.co/"
+								target="_blank">Unsplash</a> , <a href="http://pexels.com/"
+								target="_blank">Pexels.com</a></span>
+					</p>
+				</div>
+			</div>
+		</div>
+	</div>
+</footer>
+</div>
+
+<div class="gototop js-top">
+	<a href="#" class="js-gotop"><i class="ion-ios-arrow-up"></i></a>
+</div>
+
+<!-- jQuery -->
+<script src="{% static 'js/jquery.min.js' %}"></script>
+<!-- popper -->
+<script src="{% static 'js/popper.min.js' %}"></script>
+<!-- bootstrap 4.1 -->
+<script src="{% static 'js/bootstrap.min.js' %}"></script>
+<!-- jQuery easing -->
+<script src="{% static 'js/jquery.easing.1.3.js' %}"></script>
+<!-- Waypoints -->
+<script src="{% static 'js/jquery.waypoints.min.js' %}"></script>
+<!-- Flexslider -->
+<script src="{% static 'js/jquery.flexslider-min.js' %}"></script>
+<!-- Owl carousel -->
+<script src="{% static 'js/owl.carousel.min.js' %}"></script>
+<!-- Magnific Popup -->
+<script src="{% static 'js/jquery.magnific-popup.min.js' %}"></script>
+<script src="{% static 'js/magnific-popup-options.js' %}"></script>
+<!-- Date Picker -->
+<script src="{% static 'js/bootstrap-datepicker.js' %}"></script>
+<!-- Stellar Parallax -->
+<script src="{% static 'js/jquery.stellar.min.js' %}"></script>
+<!-- Main -->
+<script src="{% static 'js/main.js' %}"></script>
+
+</body>
+
+</html>

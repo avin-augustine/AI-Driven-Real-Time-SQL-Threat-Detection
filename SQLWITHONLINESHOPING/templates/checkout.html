@@ -1,0 +1,183 @@
+{% load static %}
+{% include 'header.html' %}
+
+<div class="breadcrumbs">
+    <div class="container">
+        <div class="row">
+            <div class="col">
+                <p class="bread"><span><a href="{% url 'home' %}">Home</a></span> / <span><a
+                            href="{% url 'cart' %}">Cart</a></span> / <span>Checkout</span></p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="colorlib-product">
+    <div class="container">
+        <h2 class="mb-4">Checkout - Payment for All Items</h2>
+
+        <div class="row">
+            <!-- Order Summary -->
+            <div class="col-lg-8">
+                <h3 style="color:red !important; font-weight:bold; margin-bottom:20px;">{{status}}</h3>
+                {% if status %}
+                <script>
+                    alert("{{status}}");
+                </script>
+                {% endif %}
+                <h3>Billing Details</h3>
+                <form method="POST" action="{% url 'checkout_payment' %}" id="checkoutForm">
+                    {% csrf_token %}
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="cardname">Card Name</label>
+                                <input type="text" id="cardname" name="cardname" required class="form-control"
+                                    placeholder="Your Card Name">
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="cardnumber">Card Number</label>
+                                <input type="text" id="cardnumber" name="cardnumber" required class="form-control"
+                                    placeholder="Your Card Number" minlength="14" maxlength="14" pattern="\d{14}"
+                                    title="Card number must be exactly 14 digits">
+                            </div>
+                        </div>
+
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label for="cardyear">Card Year</label>
+                                <input type="text" id="cardyear" name="cardyear" required class="form-control"
+                                    placeholder="YYYY" maxlength="4" minlength="4" pattern="\d{4}"
+                                    title="Enter a valid 4-digit year">
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="cardmonth">Card Month</label>
+                                <input type="text" id="cardmonth" required name="cardmonth" class="form-control"
+                                    placeholder="MM" maxlength="2">
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="cvv">CVV</label>
+                                <input type="text" id="cvv" name="cvv" required class="form-control"
+                                    placeholder="Enter CVV" maxlength="3">
+                            </div>
+                        </div>
+                    </div>
+
+                    <h4 class="mt-4">Card Type</h4>
+                    <div class="form-group">
+                        <div class="radio">
+                            <label><input type="radio" value="Credit" required name="optradio"> Credit</label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="radio">
+                            <label><input type="radio" value="Debit" required name="optradio"> Debit</label>
+                        </div>
+                    </div>
+
+                    <!-- Hidden field to store cart data -->
+                    <input type="hidden" id="cartData" name="cartData">
+
+                    <div class="form-group mt-4">
+                        <button type="submit" class="btn btn-success btn-lg">
+                            <i class="fa fa-credit-card"></i> Complete Payment
+                        </button>
+                        <a href="{% url 'cart' %}" class="btn btn-secondary btn-lg ml-2">
+                            <i class="fa fa-arrow-left"></i> Back to Cart
+                        </a>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Order Summary Sidebar -->
+            <div class="col-lg-4">
+                <div class="cart-total" style="background: #f8f9fa; padding: 20px; border-radius: 5px;">
+                    <h4>Order Summary</h4>
+                    <hr>
+                    <div id="orderItems"></div>
+                    <hr>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Subtotal:</span>
+                        <span id="checkoutSubtotal">₹0.00</span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Tax (18%):</span>
+                        <span id="checkoutTax">₹0.00</span>
+                    </div>
+                    <hr>
+                    <div class="d-flex justify-content-between mb-3">
+                        <strong>Total:</strong>
+                        <strong id="checkoutGrandTotal">₹0.00</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Load cart items and display order summary
+    document.addEventListener('DOMContentLoaded', function () {
+        var cart = JSON.parse(localStorage.getItem('shoppingCart') || '[]');
+
+        if (cart.length === 0) {
+            alert('Your cart is empty!');
+            window.location.href = '/cart';
+            return;
+        }
+
+        // Display order items
+        var orderItemsHtml = '';
+        var subtotal = 0;
+
+        cart.forEach(function (item) {
+            var itemTotal = item.price * item.quantity;
+            subtotal += itemTotal;
+            orderItemsHtml += `
+                <div class="d-flex justify-content-between mb-2">
+                    <span>${item.name} (x${item.quantity})</span>
+                    <span>₹${itemTotal.toFixed(2)}</span>
+                </div>
+            `;
+        });
+
+        document.getElementById('orderItems').innerHTML = orderItemsHtml;
+
+        // Calculate totals
+        var tax = subtotal * 0.18;
+        var grandTotal = subtotal + tax;
+
+        document.getElementById('checkoutSubtotal').textContent = '₹' + subtotal.toFixed(2);
+        document.getElementById('checkoutTax').textContent = '₹' + tax.toFixed(2);
+        document.getElementById('checkoutGrandTotal').textContent = '₹' + grandTotal.toFixed(2);
+
+        // Store cart data in hidden field for form submission
+        document.getElementById('cartData').value = JSON.stringify(cart);
+    });
+
+    // Cart clearing is handled on the success page (viewpayment.html) to prevent data loss on payment failure
+    // We do NOT clear cart here on submit anymore.
+</script>
+
+<style>
+    .cart-total h4 {
+        margin-bottom: 15px;
+        color: #333;
+    }
+
+    .form-group label {
+        font-weight: 600;
+        margin-bottom: 5px;
+    }
+</style>
+
+{% include 'footer.html' %}

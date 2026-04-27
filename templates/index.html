@@ -1,0 +1,159 @@
+
+{% load static %}
+{% include 'header.html' %}
+		
+		<aside id="colorlib-hero">
+			<div class="flexslider">
+				<ul class="slides">
+			   	<li style="background-image: url({% static 'images/toy_car_1.png' %});">
+			   		<div class="overlay"></div>
+			   		<div class="container-fluid">
+			   			<div class="row">
+				   			<div class="col-sm-6 offset-sm-3 text-center slider-text">
+				   				<div class="slider-text-inner">
+				   					<div class="desc">
+					   					<h1 class="head-1" style="color: #f8f9fa;">Premium</h1>
+					   					<h2 class="head-2" style="color: #f8f9fa;">Toy</h2>
+					   					<h2 class="head-3" style="color: #f8f9fa;">Cars</h2>
+					   					<p class="category" style="color: #f8f9fa;"><span>Exclusive collection</span></p>
+					   					<p><a href="#" class="btn btn-primary">Shop Collection</a></p>
+				   					</div>
+				   				</div>
+				   			</div>
+				   		</div>
+			   		</div>
+			   	</li>
+			   	<li style="background-image: url({% static 'images/toy_car_2.png' %});">
+			   		<div class="overlay"></div>
+			   		<div class="container-fluid">
+			   			<div class="row">
+				   			<div class="col-sm-6 offset-sm-3 text-center slider-text">
+				   				<div class="slider-text-inner">
+				   					<div class="desc">
+					   					<h1 class="head-1" style="color: #f8f9fa;">Huge</h1>
+					   					<h2 class="head-2" style="color: #f8f9fa;">Sale</h2>
+					   					<h2 class="head-3" style="color: #f8f9fa;"><strong class="font-weight-bold">50%</strong> Off</h2>
+					   					<p class="category" style="color: #f8f9fa;"><span>Collector's items</span></p>
+					   					<p><a href="#" class="btn btn-primary">Shop Collection</a></p>
+				   					</div>
+				   				</div>
+				   			</div>
+				   		</div>
+			   		</div>
+			   	</li>
+			   	<li style="background-image: url({% static 'images/toy_car_3.png' %});">
+			   		<div class="overlay"></div>
+			   		<div class="container-fluid">
+			   			<div class="row">
+				   			<div class="col-sm-6 offset-sm-3 text-center slider-text">
+				   				<div class="slider-text-inner">
+				   					<div class="desc">
+					   					<h1 class="head-1">New</h1>
+					   					<h2 class="head-2">Arrival</h2>
+					   					<h2 class="head-3">up to <strong class="font-weight-bold">30%</strong> off</h2>
+					   					<p class="category"><span>Advanced RC and Die-cast</span></p>
+					   					<p><a href="#" class="btn btn-primary">Shop Collection</a></p>
+				   					</div>
+				   				</div>
+				   			</div>
+				   		</div>
+			   		</div>
+			   	</li>
+			  	</ul>
+		  	</div>
+		</aside>
+
+		{% if is_logged_in %}
+		<div class="container mt-5">
+			<div class="row">
+				<div class="col-md-12">
+					<div class="card shadow-sm border-0" style="border-radius: 15px; background: #f8f9fa;">
+						<div class="card-body p-4">
+							<div class="row align-items-center">
+								<div class="col-md-3 text-center border-right">
+									<h5 class="text-muted small text-uppercase mb-1">Your Safety Score</h5>
+									<div class="h2 font-weight-bold text-primary">{{ safety_score }}%</div>
+									<div class="progress mt-2" style="height: 8px;">
+										<div class="progress-bar bg-success" role="progressbar" style="width: {{ safety_score }}%"></div>
+									</div>
+								</div>
+								<div class="col-md-3 text-center border-right">
+									<h5 class="text-muted small text-uppercase mb-1">Threats Detected</h5>
+									<div class="h2 font-weight-bold text-danger">{{ user_detections }}</div>
+									<div class="badge badge-danger p-2">Blocked</div>
+								</div>
+								<div class="col-md-6">
+									<h4 class="mb-2"><i class="icon-shield text-success mr-2"></i> Security Active</h4>
+									<p class="text-muted m-0">Account monitoring is active. Detection accuracy: <strong>{{ detection_rate }}%</strong>.</p>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		{% endif %}
+
+		<div class="colorlib-intro">
+
+			<div class="container">
+				<div class="row">
+					<div class="col-sm-12 text-center">
+						<h2 class="intro">It started with a simple idea: Create quality, well-designed products that I wanted myself.</h2>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="colorlib-product">
+			<div class="container-fluid">
+				<div class="row">
+					<div class="col-sm-6 text-center">
+						<div class="featured">
+							<a href="{% url 'category_page' name='Racing' %}" class="featured-img" style="background-image: url({% static 'images/toy_car_1.png' %});"></a>
+							<div class="desc">
+								<h2><a href="{% url 'category_page' name='Racing' %}">Shop Premium Die-cast</a></h2>
+							</div>
+						</div>
+					</div>
+					<div class="col-sm-6 text-center">
+						<div class="featured">
+							<a href="{% url 'category_page' name='Vintage' %}" class="featured-img" style="background-image: url({% static 'images/toy_car_2.png' %});"></a>
+							<div class="desc">
+								<h2><a href="{% url 'category_page' name='Vintage' %}">Shop Classic Vintage</a></h2>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+
+
+		<div class="colorlib-partner">
+			<div class="container">
+				<div class="row">
+					<div class="col-sm-8 offset-sm-2 text-center colorlib-heading colorlib-heading-sm">
+						<h2>Trusted Partners</h2>
+					</div>
+				</div>
+				<div class="row">
+					<div class="col partner-col text-center">
+						<img src="{% static 'images/brand_hotwheels.png' %}" class="img-fluid" alt="Hot Wheels">
+					</div>
+					<div class="col partner-col text-center">
+						<img src="{% static 'images/brand_matchbox.png' %}" class="img-fluid" alt="Matchbox">
+					</div>
+					<div class="col partner-col text-center">
+						<img src="{% static 'images/brand_maisto.png' %}" class="img-fluid" alt="Maisto">
+					</div>
+					<div class="col partner-col text-center">
+						<img src="{% static 'images/brand_bburago.png' %}" class="img-fluid" alt="Bburago">
+					</div>
+					<div class="col partner-col text-center">
+						<img src="{% static 'images/brand_tomica.png' %}" class="img-fluid" alt="Tomica">
+					</div>
+				</div>
+			</div>
+		</div>
+
+		{% include 'footer.html' %}

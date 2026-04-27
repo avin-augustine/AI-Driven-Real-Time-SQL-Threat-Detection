@@ -1,0 +1,91 @@
+
+{% load static %}
+{% include 'header1.html' %}
+		
+		<div class="breadcrumbs">
+			<div class="container">
+				<div class="row">
+					<div class="col">
+						<p class="bread"><span><a href="{% url 'home' %}">Home</a></span> / <span>Women</span></p>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<div class="breadcrumbs-two">
+			<div class="container">
+				<div class="row">
+					<div class="col">
+						<div class="breadcrumbs-img" style="background-image: url({% static 'images/toy_car_3.png' %});">
+							<h2>Women's</h2>
+						</div>
+						
+					</div>
+				</div>
+			</div>
+		</div>
+	<div class="colorlib-product">
+			<div class="container">
+				<div class="row">
+					<div class="col-lg-3 col-xl-3">
+						<div class="row">
+							
+							<div class="col-sm-12">
+								<div class="side border mb-1">
+									<h3>Size/Width</h3>
+									<div class="block-26 mb-2">
+										<h4>Size</h4>
+					               <ul>
+								   {% for j in res %}
+					                  <li><a href="{% url 'searchsize' id=j.size %}">{{j.size}}</a></li>
+					                 
+									  {% endfor %}
+					               </ul>
+					            </div>
+					        
+								</div>
+							</div>
+							
+							
+						</div>
+					</div>
+					<div class="col-lg-9 col-xl-9">
+						<div class="row row-pb-md">
+						{% for i in result %}
+							<div class="col-lg-4 mb-4 text-center">
+								<div class="product-entry border">
+								
+						<a href="{% url 'shop' id=i.id %}" class="prod-img">
+								<img src="/media/{{i.image}}"class="img-fluid" alt="Free html5 bootstrap 4 template">
+							</a>
+						
+									
+									
+									<div class="desc">
+										<h2><a href="#">{{i.item_name}}</a></h2>
+										<span class="price">₹{{i.rate}}.00</span>
+										<span class="size" style="display: block;">Size: {{i.size}}</span>
+										<br>
+										{% if i.qty == '0' or i.qty == 0 %}
+											<span style="font-size: 13px; color: #dc3545; font-weight: 700;">Out of Stock</span><br>
+											<button class="btn btn-secondary btn-sm mt-2" disabled style="cursor: not-allowed;">Add to Cart</button>
+										{% else %}
+											<span style="font-size: 13px; color: #999; font-weight: 500;">Qty: {{i.qty}}</span><br>
+											<a href="{% url 'add_to_cart' id=i.id %}" class="btn btn-primary btn-sm mt-2">Add to Cart</a>
+										{% endif %}
+									</div>
+								</div>
+							</div>
+							{% endfor %}
+							
+						</div>
+						
+					</div>
+				</div>
+			</div>
+		</div>
+
+	
+
+{% include 'footer.html' %}
+		

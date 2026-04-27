@@ -1,0 +1,149 @@
+{% load static %}
+{% include 'header.html' %}
+
+
+		<div class="breadcrumbs">
+			<div class="container">
+				<div class="row">
+					<div class="col">
+						<p class="bread"><span><a href="{% url 'home' %}">Home</a></span> / <span>Register</span></p>
+					</div>
+				</div>
+			</div>
+		</div>
+
+
+		<div id="colorlib-contact">
+			<div class="container">
+			
+				<div class="row justify-content-center">
+					<div class="col-md-8">
+						<div class="contact-wrap text-center mx-auto" style="max-width: 700px; margin-top: 30px; padding: 30px; box-shadow: 0 0 20px rgba(0,0,0,0.1); border-radius: 10px;">
+							<h3 class="mb-4">Register Here</h3>
+							<form action="adduser" class="contact-form" method="POST">
+							{% csrf_token %}
+							<h3 style='color:red;'>{{status}}</h3>
+								<div class="row">
+									<div class="col-md-6">
+										<div class="form-group">
+											<label for="fname">First Name</label>
+											<input type="text" id="name" name="name" required class="form-control" placeholder="Your firstname">
+										</div>
+									</div>
+									<div class="col-md-6">
+										<div class="form-group">
+											<label for="fname">Email</label>
+											<input type="text" pattern="[a-z0-9._-]+@[a-z]+\.[a-z]{2,4}$"id="fname"  name="email" required class="form-control" placeholder="Your Email Address">
+										</div>
+									</div>
+									</div>
+									<div class="row">
+
+									<div class="col-sm-6">
+										<div class="form-group">
+											<label for="email">Date of Birth</label>
+											<input type="date" id="email" required name="dob" class="form-control" placeholder="Your email address">
+										</div>
+									</div>
+									<div class="col-sm-6">
+										<div class="form-group">
+											<label for="subject">Gender</label>
+											<input type="text" id="subject" required  name="gender" class="form-control" placeholder="Gender">
+										</div>
+									</div>
+									</div>
+									<div class="row">
+
+									<div class="col-sm-6">
+										<div class="form-group">
+											<label for="message">House</label>
+											<input type="text" name="house" id="message" required cols="30" rows="10" class="form-control" placeholder="Your House Name">
+										</div>
+									</div>
+									<div class="col-sm-6">
+										<div class="form-group">
+											<label for="message">Street</label>
+											<input type="text" name="street" id="message" required cols="30" rows="10" class="form-control" placeholder="Your Street Name">
+										</div>
+									</div>
+									</div>
+									
+									<div class="row">
+
+									<div class="col-sm-6">
+										<div class="form-group">
+											<label for="message">City</label>
+											<input type="text" name="city" id="message" required cols="30" rows="10" class="form-control" placeholder="Your City Name">
+										</div>
+									</div>
+									<div class="col-sm-6">
+										<div class="form-group">
+											<label for="message">State</label>
+											<input type="text" name="state" id="message" required cols="30" rows="10" class="form-control" placeholder="Your State Name">
+										</div>
+									</div>
+									</div>
+									<div class="row">
+
+									<div class="col-sm-6">
+										<div class="form-group">
+											<label for="message">Phone Number</label>
+											<input type="text" name="phone_number" id="message" required class="form-control" placeholder="10-digit Phone Number" pattern="\d{10}" minlength="10" maxlength="10" title="Please enter a 10-digit phone number">
+
+										</div>
+									</div>
+									<div class="col-sm-6">
+										<div class="form-group">
+											<label for="message">Username</label>
+											<input type="text" name="username" id="message" required cols="30" rows="10" class="form-control" placeholder="Enter  Username">
+										</div>
+									</div>
+									</div>
+								
+								<div class="row">
+
+									<div class="col-sm-6">
+										<div class="form-group">
+											<label for="password_input">Password</label>
+											<div style="position: relative;">
+												<input type="password" name="password" id="password_input" required class="form-control" placeholder="Enter password" style="padding-right: 40px; height: 45px;">
+												<span onclick="togglePwdVisibility('password_input', this)" style="position: absolute; right: 15px; top: 50%; transform: translateY(-50%); cursor: pointer; font-size: 18px; user-select: none;">
+													👁️
+												</span>
+											</div>
+											<script>
+											function togglePwdVisibility(id, el) {
+												var x = document.getElementById(id);
+												if (x.type === "password") {
+													x.type = "text";
+													el.innerText = "🙈";
+												} else {
+													x.type = "password";
+													el.innerText = "👁️";
+												}
+											}
+											</script>
+										</div>
+									</div>
+									
+									</div>
+								
+								
+									
+									
+									
+									<div class="col-sm-12">
+									<div class="col-sm-12">
+										<div class="form-group">
+											<input type="submit" name="submit" value="Register" class="btn btn-primary">
+										</div>
+									</div>
+								</div>
+							</form>		
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+{% include 'footer.html' %}
+

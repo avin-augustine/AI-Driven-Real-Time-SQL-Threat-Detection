@@ -1,0 +1,215 @@
+{% load static %}
+{% block content %}
+{% include 'admin/menu.html' %}
+        <!-- partial -->
+        <!--<div class="main-panel">
+          <div class="content-wrapper">
+            <div class="page-header">
+              <h3 class="page-title"> Basic Tables </h3>
+              <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                  <li class="breadcrumb-item"><a href="#">Tables</a></li>
+                  <li class="breadcrumb-item active" aria-current="page">Basic tables</li>
+                </ol>
+              </nav>
+            </div>
+
+
+
+
+
+
+                    </table>
+                  </div>
+                </div>
+              </div>-->
+
+<style>
+    .inventory-container {
+        padding: 20px;
+    }
+    .inventory-card {
+        border-radius: 20px;
+        border: none;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        overflow: hidden;
+    }
+    .inventory-card .card-body {
+        padding: 0;
+    }
+    .custom-table {
+        margin-bottom: 0;
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+    }
+    .custom-table thead th {
+        background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+        color: white;
+        text-transform: uppercase;
+        font-size: 0.85rem;
+        font-weight: 700;
+        letter-spacing: 1px;
+        padding: 20px 15px;
+        border: none;
+    }
+    .custom-table tbody tr {
+        transition: all 0.2s ease;
+    }
+    .custom-table tbody tr:hover {
+        background-color: #f8f9ff !important;
+        transform: scale(1.002);
+    }
+    .custom-table td {
+        padding: 18px 15px;
+        vertical-align: middle;
+        font-size: 0.95rem;
+        color: #444;
+        border-bottom: 1px solid #eee;
+    }
+    .item-img {
+        width: 70px;
+        height: 70px;
+        object-fit: contain;
+        border-radius: 12px;
+        background: #fff;
+        padding: 5px;
+        border: 1px solid #ddd;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    }
+    .category-badge {
+        display: inline-block;
+        padding: 5px 12px;
+        border-radius: 20px;
+        font-size: 0.75rem;
+        font-weight: 700;
+        background: rgba(30, 60, 114, 0.1);
+        color: #1e3c72;
+        text-transform: uppercase;
+    }
+    .action-btn {
+        width: 40px;
+        height: 40px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 10px;
+        transition: 0.3s;
+        text-decoration: none !important;
+    }
+    .btn-edit {
+        background: rgba(40, 167, 69, 0.1);
+        color: #28a745;
+    }
+    .btn-edit:hover {
+        background: #28a745;
+        color: white;
+    }
+    .btn-delete {
+        background: rgba(220, 53, 69, 0.1);
+        color: #dc3545;
+    }
+    .btn-delete:hover {
+        background: #dc3545;
+        color: white;
+    }
+    .page-title-box {
+        margin-bottom: 30px;
+        border-left: 6px solid #1e3c72;
+        padding-left: 20px;
+    }
+    .page-title-box h3 {
+        font-weight: 800;
+        color: #2d3436;
+        margin: 0;
+    }
+</style>
+
+<div class="main-panel">
+    <div class="content-wrapper">
+        <div class="page-title-box">
+            <h3>Active Car Inventory</h3>
+            <p class="text-muted">Manage your entire collection of high-end toy cars</p>
+        </div>
+
+        <div class="row">
+            <div class="col-lg-12 grid-margin stretch-card">
+                <div class="card inventory-card">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table custom-table">
+                                <thead>
+                                    <tr>
+                                        <th> ID </th>
+                                        <th> Category </th>
+                                        <th> Model Detail </th>
+                                        <th> Market Rate </th>
+                                        <th> Short Summary </th>
+                                        <th> Visual </th>
+                                        <th class="text-center"> Operations </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                {% for i in result %}
+                                    <tr>
+                                        <td><span class="text-muted font-weight-bold">#{{i.id}}</span></td>
+                                        <td><span class="category-badge">{{i.product_category}}</span></td>
+                                        <td><span class="font-weight-bold" style="color: #2d3436;">{{i.item_name}}</span></td>
+                                        <td><span class="font-weight-bold" style="color: #28a745; font-size: 1.1rem;">₹{{i.rate}}</span></td>
+                                        <td style="max-width: 200px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+                                            {{i.description}}
+                                        </td>
+                                        <td>
+                                            <img src="/media/{{i.image}}" class="item-img" alt="Product Image">
+                                        </td>
+                                        <td class="text-center">
+                                            <a href="{% url 'productupdate' id=i.id %}" class="action-btn btn-edit me-2" title="Edit Product">
+                                                <i class="mdi mdi-pencil" style="font-size: 20px;"></i>
+                                            </a>
+                                            <a href="{% url 'productdelete' id=i.id %}" class="action-btn btn-delete" title="Delete Product" onclick="return confirm('Are you sure you want to retire this model?')">
+                                                <i class="mdi mdi-delete-forever" style="font-size: 20px;"></i>
+                                            </a>
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+          <!-- content-wrapper ends -->
+          <!-- partial:../../partials/_footer.html -->
+          <footer class="footer">
+            <div class="container-fluid d-flex justify-content-between">
+              <span class="text-muted d-block text-center text-sm-start d-sm-inline-block"></span>
+              <span class="float-none float-sm-end mt-1 mt-sm-0 text-end">  <a href="" target="_blank">Developed By nextgenpro</a></span>
+            </div>
+          </footer>
+          <!-- partial -->
+        </div>
+        <!-- main-panel ends -->
+      </div>
+      <!-- page-body-wrapper ends -->
+    </div>
+    <!-- container-scroller -->
+    <!-- plugins:js -->
+    <script src="{% static 'admin/vendors/js/vendor.bundle.base.js' %}"></script>
+    <!-- endinject -->
+    <!-- Plugin js for this page -->
+    <!-- End plugin js for this page -->
+    <!-- inject:js -->
+    <script src="{% static 'admin/js/off-canvas.js' %}"></script>
+    <script src="{% static 'admin/js/hoverable-collapse.js' %}"></script>
+    <script src="{% static 'admin/js/misc.js' %}"></script>
+    <!-- endinject -->
+    <!-- Custom js for this page -->
+    <!-- End custom js for this page -->
+  {% endblock %}
+  </body>
+</html>

@@ -1,0 +1,241 @@
+{% load static %}
+{% block content %}
+{% include 'admin/menu.html' %}
+
+<style>
+    :root {
+        --danger-gradient: linear-gradient(135deg, #ff416c 0%, #ff4b2b 100%);
+        --success-gradient: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+        --glass-card: rgba(255, 255, 255, 0.95);
+    }
+
+    .main-panel {
+        background: #f4f7f6;
+        min-height: 100vh;
+        padding: 30px;
+    }
+
+    .security-header {
+        background: var(--danger-gradient);
+        color: white;
+        padding: 25px;
+        border-radius: 15px;
+        margin-bottom: 30px;
+        box-shadow: 0 10px 20px rgba(255, 65, 108, 0.2);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .security-header h2 {
+        margin: 0;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        font-size: 1.4rem;
+    }
+
+    .stats-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 20px;
+        margin-bottom: 30px;
+    }
+
+    .stat-card {
+        background: white;
+        padding: 20px;
+        border-radius: 15px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        border-left: 5px solid #ff416c;
+        transition: transform 0.3s ease;
+    }
+
+    .stat-card:hover {
+        transform: translateY(-5px);
+    }
+
+    .stat-card h3 {
+        color: #666;
+        font-size: 0.9rem;
+        margin-bottom: 5px;
+        text-transform: uppercase;
+    }
+
+    .stat-card .value {
+        font-size: 1.8rem;
+        font-weight: 800;
+        color: #333;
+    }
+
+    .table-card {
+        background: white;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        overflow: hidden;
+    }
+
+    .table thead {
+        background: #f8f9fa;
+        color: #333;
+        font-weight: 700;
+        border-bottom: 2px solid #eee;
+    }
+
+    .table th {
+        padding: 15px 20px !important;
+        text-transform: uppercase;
+        font-size: 0.8rem;
+        letter-spacing: 0.5px;
+        border-bottom: none !important;
+    }
+
+    .table td {
+        padding: 15px 20px !important;
+        vertical-align: middle !important;
+        font-size: 0.9rem;
+        border-bottom: 1px solid #f1f1f1;
+    }
+
+    .badge-ip {
+        background: #f1f1f1;
+        color: #555;
+        padding: 5px 10px;
+        border-radius: 6px;
+        font-family: monospace;
+        font-weight: 600;
+    }
+
+    .suspicious-text {
+        color: #d9534f;
+        background: #fff5f5;
+        padding: 4px 8px;
+        border-radius: 4px;
+        font-family: monospace;
+        word-break: break-all;
+        max-width: 300px;
+        display: inline-block;
+    }
+
+    .btn-action {
+        padding: 8px 16px;
+        border-radius: 8px;
+        font-weight: 700;
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        transition: all 0.3s;
+        border: none;
+        width: 100px;
+    }
+
+    .btn-block {
+        background: var(--danger-gradient);
+        color: white !important;
+    }
+
+    .btn-unblock {
+        background: var(--success-gradient);
+        color: white !important;
+    }
+
+    .btn-action:hover {
+        opacity: 0.9;
+        transform: scale(1.05);
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    .no-data {
+        text-align: center;
+        padding: 50px;
+        color: #999;
+    }
+</style>
+
+<div class="main-panel">
+    <div class="security-header">
+        <div>
+            <i class="mdi mdi-shield-alert-outline" style="font-size: 2rem; vertical-align: middle; margin-right: 15px;"></i>
+            <h2>Security Threat Overview</h2>
+        </div>
+        <div class="text-white small">
+            Last Scan: {% now "jS F Y H:i" %}
+        </div>
+    </div>
+
+    <div class="stats-container">
+        <div class="stat-card">
+            <h3>Total Detections</h3>
+            <div class="value">{{ logs.count }}</div>
+        </div>
+        <div class="stat-card" style="border-left-color: #333;">
+            <h3>Blocked Addresses</h3>
+            <div class="value">{{ blocked_ips|length }}</div>
+        </div>
+        <div class="stat-card" style="border-left-color: #9733ee;">
+            <h3>Critical Areas</h3>
+            <div class="value">Payment, Feedback</div>
+        </div>
+    </div>
+
+    <div class="table-card">
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>Time</th>
+                        <th>User ID</th>
+                        <th>IP Address</th>
+                        <th>Location</th>
+                        <th>Suspicious Input</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for log in logs %}
+                    <tr>
+                        <td>{{ log.detected_at|date:"M d, H:i" }}</td>
+                        <td><span class="font-weight-bold">{{ log.user_name_display }}</span></td>
+                        <td><span class="badge-ip">{{ log.ip_address }}</span></td>
+                        <td><span class="text-muted">{{ log.location }}</span></td>
+                        <td><code class="suspicious-text">{{ log.suspicious_input }}</code></td>
+                        <td>
+                            <!-- IP Block Action -->
+                            <div class="mb-2">
+                                {% if log.ip_address in blocked_ips %}
+                                <a href="{% url 'admin_unblock_ip' log.ip_address %}" class="btn btn-action btn-unblock btn-sm">Unblock IP</a>
+                                {% else %}
+                                <a href="{% url 'admin_block_ip' log.ip_address %}" class="btn btn-action btn-block btn-sm" style="background: linear-gradient(135deg, #ff416c 0%, #ff4b2b 100%); color: white;">Block IP</a>
+                                {% endif %}
+                                <small class="d-block text-muted mt-1">{{ log.ip_address }}</small>
+                            </div>
+
+                            <!-- User Block Action -->
+                            {% if log.user_id != 'Anonymous' %}
+                            <div class="mt-2 pt-2 border-top">
+                                {% if log.user_id in blocked_uids %}
+                                <a href="{% url 'admin_unblock_user' log.user_id %}" class="btn btn-action btn-unblock btn-sm">Unblock User</a>
+                                {% else %}
+                                <a href="{% url 'admin_block_user' log.user_id %}" class="btn btn-action btn-block btn-sm" style="background: linear-gradient(135deg, #8e2de2 0%, #4a00e0 100%); color: white;">Block User</a>
+                                {% endif %}
+                                <small class="d-block text-muted mt-1">UID: {{ log.user_id }}</small>
+                            </div>
+                            {% endif %}
+                        </td>
+                    </tr>
+
+
+                    {% empty %}
+                    <tr>
+                        <td colspan="6" class="no-data">
+                            <i class="mdi mdi-shield-check" style="font-size: 3rem; display: block; margin-bottom: 10px;"></i>
+                            No security threats detected. System is safe.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

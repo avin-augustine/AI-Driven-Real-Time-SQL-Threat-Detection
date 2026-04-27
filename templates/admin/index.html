@@ -1,0 +1,157 @@
+
+{% load static %}
+{% block content %}
+{% include 'admin/menu.html' %}
+      <!-- partial -->
+
+        <!-- partial -->
+        <div class="main-panel">
+          <div class="content-wrapper">
+            <div class="page-header">
+              <h3 class="page-title">
+                <span class="page-title-icon bg-gradient-primary text-white me-2">
+                  <i class="mdi mdi-view-dashboard"></i>
+                </span> Admin Control Center
+              </h3>
+              <nav aria-label="breadcrumb">
+                <ul class="breadcrumb">
+                  <li class="breadcrumb-item active" aria-current="page">
+                    <span></span>Overview <i class="mdi mdi-alert-circle-outline icon-sm text-primary align-middle"></i>
+                  </li>
+                </ul>
+              </nav>
+            </div>
+
+            <style>
+                .admin-card-link {
+                    display: block;
+                    text-decoration: none !important;
+                    height: 100%;
+                }
+                .admin-card {
+                    transition: all 0.3s ease;
+                    border: none;
+                    border-radius: 12px;
+                    overflow: hidden;
+                    height: 100%;
+                    position: relative;
+                }
+                .admin-card:hover {
+                    transform: translateY(-5px);
+                    box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+                }
+                .admin-card h2 {
+                    font-size: 0.85rem;
+                    font-weight: 700;
+                    letter-spacing: 0.5px;
+                    margin-top: 10px;
+                    color: #fff;
+                    text-transform: uppercase;
+                }
+                .admin-card .card-body {
+                    padding: 1.5rem 1rem;
+                    text-align: center;
+                    z-index: 2;
+                    position: relative;
+                }
+                .admin-card i {
+                    font-size: 1.8rem;
+                    color: rgba(255,255,255,0.95);
+                    display: block;
+                }
+                .bg-toy-red { background: linear-gradient(135deg, #ff5252 0%, #f44336 100%); }
+                .bg-toy-green { background: linear-gradient(135deg, #66bb6a 0%, #43a047 100%); }
+                .bg-toy-blue { background: linear-gradient(135deg, #42a5f5 0%, #1e88e5 100%); }
+                .bg-toy-purple { background: linear-gradient(135deg, #ab47bc 0%, #8e24aa 100%); }
+                .bg-toy-orange { background: linear-gradient(135deg, #ffca28 0%, #ffa000 100%); }
+            </style>
+
+            <div class="row">
+              <div class="col-6 col-md-3 col-lg-2 grid-margin stretch-card">
+                <a href="{% url 'addproduct' %}" class="admin-card-link w-100">
+                    <div class="card admin-card bg-toy-red text-white">
+                      <div class="card-body">
+                        <img src="{% static 'admin/images/dashboard/circle.svg' %}" class="card-img-absolute" alt="circle-image" />
+                        <i class="mdi mdi-plus-circle-outline"></i>
+                        <h2>ADD NEW</h2>
+                      </div>
+                    </div>
+                </a>
+              </div>
+              <div class="col-6 col-md-3 col-lg-2 grid-margin stretch-card">
+                <a href="{% url 'viewproductss' %}" class="admin-card-link w-100">
+                    <div class="card admin-card bg-toy-green text-white">
+                      <div class="card-body">
+                        <img src="{% static 'admin/images/dashboard/circle.svg' %}" class="card-img-absolute" alt="circle-image" />
+                        <i class="mdi mdi-format-list-bulleted"></i>
+                        <h2>INVENTORY</h2>
+                      </div>
+                    </div>
+                </a>
+              </div>
+              <div class="col-6 col-md-3 col-lg-2 grid-margin stretch-card">
+                <a href="{% url 'viewadminpayment' %}" class="admin-card-link w-100">
+                    <div class="card admin-card bg-toy-blue text-white">
+                      <div class="card-body">
+                        <img src="{% static 'admin/images/dashboard/circle.svg' %}" class="card-img-absolute" alt="circle-image" />
+                        <i class="mdi mdi-cash-multiple"></i>
+                        <h2>PAYMENTS</h2>
+                      </div>
+                    </div>
+                </a>
+              </div>
+              <div class="col-6 col-md-3 col-lg-2 grid-margin stretch-card">
+                <a href="{% url 'viewusers' %}" class="admin-card-link w-100">
+                    <div class="card admin-card bg-toy-purple text-white">
+                      <div class="card-body">
+                        <img src="{% static 'admin/images/dashboard/circle.svg' %}" class="card-img-absolute" alt="circle-image" />
+                        <i class="mdi mdi-account-group"></i>
+                        <h2>USERS</h2>
+                      </div>
+                    </div>
+                </a>
+              </div>
+              <div class="col-6 col-md-3 col-lg-2 grid-margin stretch-card">
+                <a href="{% url 'viewadminfeedback' %}" class="admin-card-link w-100">
+                    <div class="card admin-card bg-toy-orange text-white">
+                      <div class="card-body">
+                        <img src="{% static 'admin/images/dashboard/circle.svg' %}" class="card-img-absolute" alt="circle-image" />
+                        <i class="mdi mdi-message-draw"></i>
+                        <h2>FEEDBACK</h2>
+                      </div>
+                    </div>
+                </a>
+              </div>
+            </div>
+      
+
+       <!-- content-wrapper ends -->
+          <!-- partial:../../partials/_footer.html -->
+          <footer class="footer">
+            <div class="container-fluid d-flex justify-content-between">
+              <span class="text-muted d-block text-center text-sm-start d-sm-inline-block"></span>
+              <span class="float-none float-sm-end mt-1 mt-sm-0 text-end">  <a href="" target="_blank">Developed By nextgenpro</a></span>
+            </div>
+          </footer>
+          <!-- partial -->
+        </div>
+        <!-- main-panel ends -->
+      </div>
+      <!-- page-body-wrapper ends -->
+    </div>
+    <!-- container-scroller -->
+    <!-- plugins:js -->
+    <script src="{% static 'admin/vendors/js/vendor.bundle.base.js' %}"></script>
+    <!-- endinject -->
+    <!-- Plugin js for this page -->
+    <!-- End plugin js for this page -->
+    <!-- inject:js -->
+    <script src="{% static 'admin/js/off-canvas.js' %}"></script>
+    <script src="{% static 'admin/js/hoverable-collapse.js' %}"></script>
+    <script src="{% static 'admin/js/misc.js' %}"></script>
+    <!-- endinject -->
+    <!-- Custom js for this page -->
+    <!-- End custom js for this page -->
+  {% endblock %}
+  </body>
+</html>

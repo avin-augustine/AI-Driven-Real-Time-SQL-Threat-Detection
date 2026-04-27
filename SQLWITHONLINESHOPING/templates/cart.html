@@ -1,0 +1,246 @@
+{% load static %}
+{% include 'header.html' %}
+
+<div class="breadcrumbs">
+    <div class="container">
+        <div class="row">
+            <div class="col">
+                <p class="bread"><span><a href="{% url 'home' %}">Home</a></span> / <span>Shopping Cart</span></p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="colorlib-product">
+    <div class="container"
+        style="border: 1px solid #e0e0e0; padding: 30px; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.05); background: white;">
+        <div class="row row-pb-lg">
+            <div class="col-md-12">
+                <h2 class="mb-4">Shopping Cart</h2>
+                <div id="emptyCartMessage" style="display: none;" class="alert alert-info">
+                    <h4>Your cart is empty</h4>
+                    <p>Browse our <a href="{% url 'men' %}">Men's</a> or <a href="{% url 'women' %}">Women's</a>
+                        collection to add items.</p>
+                </div>
+
+                <div id="cartContent">
+                    <div class="table-responsive">
+                        <table class="table table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>Image</th>
+                                    <th>Product</th>
+                                    <th>Price</th>
+                                    <th>Quantity</th>
+                                    <th>Total</th>
+
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="cartItems">
+                                <!-- Cart items will be dynamically inserted here -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="row mt-4">
+                        <div class="col-md-8">
+                            <a href="{% url 'home' %}" class="btn btn-primary">
+                                <i class="fa fa-arrow-left"></i> Continue Shopping
+                            </a>
+                            <button onclick="clearCart()" class="btn btn-danger ml-2">
+                                <i class="fa fa-trash"></i> Clear Cart
+                            </button>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="cart-total" style="background: #f8f9fa; padding: 20px; border-radius: 5px;">
+                                <h4>Cart Summary</h4>
+                                <hr>
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span>Subtotal:</span>
+                                    <span id="subtotal">₹0.00</span>
+                                </div>
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span>Tax (18%):</span>
+                                    <span id="tax">₹0.00</span>
+                                </div>
+                                <hr>
+                                <div class="d-flex justify-content-between mb-3">
+                                    <strong>Total:</strong>
+                                    <strong id="grandTotal">₹0.00</strong>
+                                </div>
+                                <button onclick="proceedToCheckout()" class="btn btn-success btn-block">
+                                    <i class="fa fa-credit-card"></i> Proceed to Payment
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Load and display cart items
+    function loadCart() {
+        var cart = JSON.parse(localStorage.getItem('shoppingCart') || '[]');
+        var cartItemsContainer = document.getElementById('cartItems');
+        var emptyMessage = document.getElementById('emptyCartMessage');
+        var cartContent = document.getElementById('cartContent');
+
+        if (cart.length === 0) {
+            emptyMessage.style.display = 'block';
+            cartContent.style.display = 'none';
+            updateCartCount();
+            return;
+        }
+
+        emptyMessage.style.display = 'none';
+        cartContent.style.display = 'block';
+
+        var html = '';
+        var subtotal = 0;
+
+        cart.forEach(function (item, index) {
+            var itemTotal = item.price * item.quantity;
+            subtotal += itemTotal;
+
+            html += `
+				<tr>
+					<td>
+						<img src="/media/${item.image}" alt="${item.name}" style="width: 80px; height: 80px; object-fit: cover;">
+					</td>
+					<td>${item.name}</td>
+					<td>₹${parseFloat(item.price).toFixed(2)}</td>
+					<td>
+						<div class="input-group" style="width: 130px;">
+							<span class="input-group-btn">
+								<button type="button" class="btn btn-sm btn-secondary" onclick="updateQuantity(${index}, -1)">
+									<i class="fa fa-minus"></i>
+								</button>
+							</span>
+							<input type="text" class="form-control text-center" value="${item.quantity}" 
+								   readonly style="max-width: 60px; color: #000 !important; background-color: #fff !important; font-weight: bold; text-align: center; border: 1px solid #ddd;">
+							<span class="input-group-btn">
+								<button type="button" class="btn btn-sm btn-secondary" onclick="updateQuantity(${index}, 1)">
+									<i class="fa fa-plus"></i>
+								</button>
+							</span>
+						</div>
+					</td>
+					<td>₹${itemTotal.toFixed(2)}</td>
+
+					<td>
+						<button onclick="removeFromCart(${index})" class="btn btn-danger btn-sm">
+							<i class="fa fa-trash"></i> Remove
+						</button>
+					</td>
+				</tr>
+			`;
+        });
+
+        cartItemsContainer.innerHTML = html;
+
+        // Calculate totals
+        var tax = subtotal * 0.18; // 18% tax
+        var grandTotal = subtotal + tax;
+
+        document.getElementById('subtotal').textContent = '₹' + subtotal.toFixed(2);
+        document.getElementById('tax').textContent = '₹' + tax.toFixed(2);
+        document.getElementById('grandTotal').textContent = '₹' + grandTotal.toFixed(2);
+
+        updateCartCount();
+    }
+
+    // Update quantity
+    function updateQuantity(index, change) {
+        var cart = JSON.parse(localStorage.getItem('shoppingCart') || '[]');
+
+        if (cart[index]) {
+            cart[index].quantity = Math.max(1, cart[index].quantity + change);
+            localStorage.setItem('shoppingCart', JSON.stringify(cart));
+            loadCart();
+        }
+    }
+
+    // Remove item from cart
+    function removeFromCart(index) {
+        if (confirm('Are you sure you want to remove this item from cart?')) {
+            var cart = JSON.parse(localStorage.getItem('shoppingCart') || '[]');
+            cart.splice(index, 1);
+            localStorage.setItem('shoppingCart', JSON.stringify(cart));
+            loadCart();
+        }
+    }
+
+    // Clear entire cart
+    function clearCart() {
+        if (confirm('Are you sure you want to clear your entire cart?')) {
+            localStorage.removeItem('shoppingCart');
+            loadCart();
+        }
+    }
+
+    // Update cart count in header
+    function updateCartCount() {
+        var cart = JSON.parse(localStorage.getItem('shoppingCart') || '[]');
+        var totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+        var cartCountElement = document.getElementById('cartCount');
+        var cartCountGuestElement = document.getElementById('cartCountGuest');
+        if (cartCountElement) {
+            cartCountElement.textContent = totalItems;
+        }
+        if (cartCountGuestElement) {
+            cartCountGuestElement.textContent = totalItems;
+        }
+    }
+
+    // Go to payment for a specific product
+    function goToPayment(productId) {
+        window.location.href = '/shop/' + productId;
+    }
+
+    // Proceed to checkout - redirect to checkout page for all items
+    function proceedToCheckout() {
+        var cart = JSON.parse(localStorage.getItem('shoppingCart') || '[]');
+
+        if (cart.length === 0) {
+            alert('Your cart is empty!');
+            return;
+        }
+
+        // Redirect to checkout page to pay for all items
+        window.location.href = '/checkout';
+    }
+
+    // Load cart when page loads
+    document.addEventListener('DOMContentLoaded', function () {
+        loadCart();
+    });
+</script>
+
+<style>
+    .table th {
+        background-color: #f8f9fa;
+        font-weight: 600;
+    }
+
+    .input-group-btn .btn {
+        padding: 5px 10px;
+    }
+
+    .cart-total h4 {
+        margin-bottom: 15px;
+        color: #333;
+    }
+
+    .btn-block {
+        width: 100%;
+        padding: 12px;
+        font-size: 16px;
+        font-weight: 600;
+    }
+</style>
+
+{% include 'footer.html' %}

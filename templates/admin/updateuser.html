@@ -1,0 +1,187 @@
+{% load static %}
+{% block content %}
+{% include 'admin/menu.html' %}
+
+<style>
+    .edit-form-container {
+        padding: 40px 0;
+        background: #f4f7f6;
+        min-height: calc(100vh - 70px);
+    }
+    .form-card {
+        border: none;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        background: #fff;
+        max-width: 800px;
+        margin: 0 auto;
+    }
+    .form-header {
+        background: linear-gradient(135deg, #da22ff 0%, #9733ee 100%);
+        padding: 30px;
+        border-radius: 20px 20px 0 0;
+        color: white;
+        text-align: center;
+    }
+    .form-header h4 {
+        margin: 0;
+        font-weight: 700;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+    }
+    .form-body {
+        padding: 40px;
+    }
+    .form-group label {
+        font-weight: 600;
+        color: #4a4a4a;
+        margin-bottom: 10px;
+        font-size: 0.9rem;
+    }
+    .form-control {
+        border-radius: 10px;
+        border: 1px solid #e0e0e0;
+        padding: 12px 15px;
+        transition: all 0.3s ease;
+    }
+    .form-control:focus {
+        border-color: #9733ee;
+        box-shadow: 0 0 0 0.2rem rgba(151, 51, 238, 0.15);
+    }
+    .btn-update {
+        background: linear-gradient(135deg, #da22ff 0%, #9733ee 100%);
+        border: none;
+        padding: 12px 30px;
+        border-radius: 10px;
+        font-weight: 700;
+        color: white;
+        width: 100%;
+        margin-top: 20px;
+        transition: all 0.3s ease;
+    }
+    .btn-update:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(151, 51, 238, 0.3);
+        color: white;
+    }
+    .form-row {
+        margin-bottom: 20px;
+    }
+</style>
+
+<div class="edit-form-container">
+    <div class="form-card">
+        <div class="form-header">
+            <h4><i class="mdi mdi-account-edit mr-2"></i> Update User Profile</h4>
+        </div>
+        <div class="form-body">
+            <form action="edituser/{{result.id}}" method="POST">
+                {% csrf_token %}
+                <div class="row form-row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" value="{{result.name}}" name="name" class="form-control" required>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label>Email Address</label>
+                            <input type="email" value="{{result.email}}" name="email" class="form-control" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row form-row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label>Phone Number</label>
+                            <input type="text" value="{{result.phone_number}}" name="phone_number" class="form-control" required>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label>Date of Birth</label>
+                            <input type="date" value="{{result.date_of_birth}}" name="dob" class="form-control" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row form-row">
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label>Gender</label>
+                            <input type="text" value="{{result.gender}}" name="gender" class="form-control" required>
+                        </div>
+                    </div>
+                    <div class="col-md-8">
+                        <div class="form-group">
+                            <label>Username</label>
+                            <input type="text" value="{{result.username}}" name="username" class="form-control" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row form-row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label>House Name/No.</label>
+                            <input type="text" value="{{result.house}}" name="house" class="form-control" required>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label>Street</label>
+                            <input type="text" value="{{result.street}}" name="street" class="form-control" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row form-row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label>City</label>
+                            <input type="text" value="{{result.city}}" name="city" class="form-control" required>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label>State</label>
+                            <input type="text" value="{{result.state}}" name="state" class="form-control" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Security Password</label>
+                    <div style="position: relative;">
+                        <input type="password" id="admin_pwd_input" value="{{result.password}}" name="password" class="form-control" required style="padding-right: 40px;">
+                        <span onclick="toggleAdminPwd('admin_pwd_input', this)" style="position: absolute; right: 15px; top: 50%; transform: translateY(-50%); cursor: pointer; font-size: 18px; user-select: none;">
+                            👁️
+                        </span>
+                    </div>
+                </div>
+                <script>
+                function toggleAdminPwd(id, el) {
+                    var x = document.getElementById(id);
+                    if (x.type === "password") {
+                        x.type = "text";
+                        el.innerText = "🙈";
+                    } else {
+                        x.type = "password";
+                        el.innerText = "👁️";
+                    }
+                }
+                </script>
+
+                <button type="submit" class="btn btn-update">
+                    <i class="mdi mdi-check-circle mr-1"></i> Save Changes
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+
+{% include 'admin/footer.html' %}
+{% endblock %}
+

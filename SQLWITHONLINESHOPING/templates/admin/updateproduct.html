@@ -1,0 +1,121 @@
+{% load static %}
+{% block content %}
+{% include 'admin/menu.html' %}
+
+<div class="col-8 grid-margin stretch-card">
+  <div class="card">
+    <div class="card-body">
+      <h4 class="card-title">Edit product</h4><br>
+      <p class="card-description"></p>
+      <form class="forms-sample" method="post" action="{% url 'edittproduct' id=result.id %}"
+        enctype="multipart/form-data">
+        {% csrf_token %}
+        <h4 style='color:red;'>{{status}}</h4>
+        <div class="form-group">
+          <label for="input1">Product Category</label>
+          <select required class="form-control" placeholder="" name="product_category" id="input1">
+            <option value="" disabled>Select</option>
+            <option value="{{result.product_category}}">{{result.product_category}}</option>
+            <option value="Women">Women</option>
+            <option value="Men">Men</option>
+
+          </select>
+
+        </div>
+        <div class="form-group">
+          <label for="input2">Item Name</label>
+          <input type="text" value="{{result.item_name}}" class="form-control" placeholder="" name="item_name"
+            id="input2">
+        </div>
+
+        <div class="form-group">
+          <label for="input3">Rate</label>
+          <input type="number" value="{{result.rate}}" min="1" class="form-control" placeholder="" name="rate"
+            id="input3">
+        </div>
+        <div class="form-group">
+          <label for="input4">Description</label>
+          <textarea required value="{{result.description}}" class="form-control" rows="4" name="description"
+            id="input4">{{result.description}}</textarea>
+        </div>
+        <div class="form-group">
+          <label for="input5">Image</label>
+          <img src='../media/{{result.image}}' style="width:100px; height:100px;">
+          <input type="file" value="{{result.image}}" name="image" class="form-control file-upload-info" placeholder=""
+            id="input5">
+        </div>
+        <div class="form-group">
+          <label for="input6">Quantity </label>
+          <input type="number" value="{{result.qty}}" min="1" class="form-control" placeholder="" name="qty"
+            id="input6">
+        </div>
+        <div class="form-group">
+          <label for="input6">Size </label>
+          <select required class="form-control" placeholder="" name="size" id="input1">
+            <option value="" disabled>Select</option>
+            <option value="{{result.size}}">{{result.size}}</option>
+
+            {% for i in res %}
+            <option value="{{i.size}}">{{i.size}}</option>
+
+            {% endfor %}
+          </select>
+        </div>
+
+        <button type="submit" class="btn btn-gradient-primary me-2">Submit</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+</div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- content-wrapper ends -->
+<!-- partial:../../partials/_footer.html -->
+<footer class="footer">
+  <div class="container-fluid d-flex justify-content-between">
+    <span class="text-muted d-block text-center text-sm-start d-sm-inline-block"></span>
+    <span class="float-none float-sm-end mt-1 mt-sm-0 text-end"> <a href="" target="_blank">Developed By
+        nextgenpro</a></span>
+  </div>
+</footer>
+<!-- partial -->
+</div>
+<!-- main-panel ends -->
+</div>
+<!-- page-body-wrapper ends -->
+</div>
+<!-- container-scroller -->
+<!-- plugins:js -->
+<script src="{% static 'admin/vendors/js/vendor.bundle.base.js' %}"></script>
+<!-- endinject -->
+<!-- Plugin js for this page -->
+<!-- End plugin js for this page -->
+<!-- inject:js -->
+<script src="{% static 'admin/js/off-canvas.js' %}"></script>
+<script src="{% static 'admin/js/hoverable-collapse.js' %}"></script>
+<script src="{% static 'admin/js/misc.js' %}"></script>
+<!-- endinject -->
+<!-- Custom js for this page -->
+<!-- End custom js for this page -->
+{% endblock %}
+</body>
+
+</html>

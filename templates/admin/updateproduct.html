@@ -1,0 +1,247 @@
+{% load static %}
+{% block content %}
+{% include 'admin/menu.html' %}
+   
+
+<style>
+    :root {
+        --primary-gradient: linear-gradient(135deg, #1e90ff 0%, #00bfff 100%);
+        --glass-bg: rgba(255, 255, 255, 1);
+        --input-border: #e8e8e8;
+        --input-focus: #1e90ff;
+    }
+
+    .content-wrapper {
+        background: #f4f7f6;
+        min-height: 100vh;
+        padding: 40px 20px;
+    }
+
+    .form-container {
+        max-width: 850px;
+        margin: 0 auto;
+        background: var(--glass-bg);
+        border-radius: 24px;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+        overflow: hidden;
+    }
+
+    .form-header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        padding: 35px;
+        text-align: center;
+        color: white;
+    }
+
+    .form-header i {
+        font-size: 3.5rem;
+        margin-bottom: 10px;
+        display: block;
+    }
+
+    .form-header h2 {
+        font-weight: 800;
+        letter-spacing: 1.5px;
+        margin: 0;
+        text-transform: uppercase;
+        font-size: 1.6rem;
+    }
+
+    .form-body {
+        padding: 45px;
+    }
+
+    .form-group {
+        margin-bottom: 30px;
+    }
+
+    .form-group label {
+        font-weight: 700;
+        color: #2d3436;
+        margin-bottom: 12px;
+        display: block;
+        font-size: 0.95rem;
+    }
+
+    .form-control {
+        border-radius: 12px !important;
+        border: 2px solid var(--input-border) !important;
+        padding: 14px 18px !important;
+        transition: all 0.3s ease !important;
+        background: #fff !important;
+        font-size: 1rem !important;
+        height: auto !important;
+    }
+
+    .form-control:focus {
+        border-color: #764ba2 !important;
+        box-shadow: 0 0 0 4px rgba(118, 75, 162, 0.1) !important;
+    }
+
+    .current-image-preview {
+        background: #f1f2f6;
+        border-radius: 15px;
+        padding: 15px;
+        display: inline-block;
+        margin-bottom: 15px;
+        border: 2px solid #dfe4ea;
+    }
+
+    .current-image-preview img {
+        border-radius: 10px;
+        object-fit: contain;
+    }
+
+    .update-btn {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border: none;
+        border-radius: 15px;
+        color: white;
+        padding: 18px 30px;
+        font-size: 1.2rem;
+        font-weight: 800;
+        width: 100%;
+        cursor: pointer;
+        transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        margin-top: 25px;
+        box-shadow: 0 10px 20px rgba(118, 75, 162, 0.2);
+    }
+
+    .update-btn:hover {
+        transform: scale(1.02);
+        box-shadow: 0 15px 30px rgba(118, 75, 162, 0.3);
+    }
+
+    .section-title {
+        border-left: 5px solid #764ba2;
+        padding-left: 15px;
+        margin-bottom: 30px;
+        color: #2d3436;
+        font-weight: 800;
+    }
+</style>
+
+<div class="main-panel">
+    <div class="content-wrapper">
+        <div class="form-container">
+            <div class="form-header">
+                <i class="mdi mdi-circle-edit-outline"></i>
+                <h2>Update Toy Inventory</h2>
+            </div>
+            
+            <div class="form-body">
+                <form class="forms-sample" required method="post" action="edittproduct/{{result.id}}" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    
+                    <h3 class="section-title">Product Information</h3>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="input1"><i class="mdi mdi-layers-outline me-1"></i> Category</label>
+                                <select required class="form-control" name="product_category" id="input1">
+                                    <option value="{{result.product_category}}" selected>{{result.product_category}}</option>
+                                    <option value="Vintage">Vintage Classics</option>
+                                    <option value="SUV/Jeep">Mountain SUV / Jeep</option>
+                                    <option value="Racing Cars">High-Speed Racing</option>
+                                    <option value="Limited Editions">Limited Editions</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="input2"><i class="mdi mdi-tag-text-outline me-1"></i> Item Name</label>
+                                <input type="text" value="{{result.item_name}}" class="form-control" name="item_name" id="input2">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="input3"><i class="mdi mdi-currency-inr me-1"></i> Price (Rate)</label>
+                                <input type="number" value="{{result.rate}}" min="1001" class="form-control" name="rate" id="input3">
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="input6"><i class="mdi mdi-numeric me-1"></i> Stock Units</label>
+                                <input type="number" value="{{result.qty}}" min="1" class="form-control" name="qty" id="input6">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="input4"><i class="mdi mdi-card-text-outline me-1"></i> Inventory Description</label>
+                        <textarea required class="form-control" rows="4" name="description" id="input4">{{result.description}}</textarea>
+                    </div>
+
+                    <h3 class="section-title">Media & Visuals</h3>
+                    
+                    <div class="form-group">
+                        <label><i class="mdi mdi-image-multiple me-1"></i> Current Snapshot</label>
+                        <div class="d-block">
+                            <div class="current-image-preview">
+                                <img src="../media/{{result.image}}" style="width:150px; height:150px;">
+                            </div>
+                        </div>
+                        <label for="input5" class="mt-2"><i class="mdi mdi-upload me-1"></i> Replace Image (Optional)</label>
+                        <input type="file" name="image" class="form-control" id="input5">
+                    </div>
+
+                    <button type="submit" class="update-btn">
+                        <i class="mdi mdi-check-all me-2"></i> Save Changes
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   <!-- content-wrapper ends -->
+          <!-- partial:../../partials/_footer.html -->
+          <footer class="footer">
+            <div class="container-fluid d-flex justify-content-between">
+              <span class="text-muted d-block text-center text-sm-start d-sm-inline-block"></span>
+              <span class="float-none float-sm-end mt-1 mt-sm-0 text-end">  <a href="" target="_blank">Developed By nextgenpro</a></span>
+            </div>
+          </footer>
+          <!-- partial -->
+        </div>
+        <!-- main-panel ends -->
+      </div>
+      <!-- page-body-wrapper ends -->
+    </div>
+    <!-- container-scroller -->
+    <!-- plugins:js -->
+    <script src="{% static 'admin/vendors/js/vendor.bundle.base.js' %}"></script>
+    <!-- endinject -->
+    <!-- Plugin js for this page -->
+    <!-- End plugin js for this page -->
+    <!-- inject:js -->
+    <script src="{% static 'admin/js/off-canvas.js' %}"></script>
+    <script src="{% static 'admin/js/hoverable-collapse.js' %}"></script>
+    <script src="{% static 'admin/js/misc.js' %}"></script>
+    <!-- endinject -->
+    <!-- Custom js for this page -->
+    <!-- End custom js for this page -->
+  {% endblock %}
+  </body>
+</html>

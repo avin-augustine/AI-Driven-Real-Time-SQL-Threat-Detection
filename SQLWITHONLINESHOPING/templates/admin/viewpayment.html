@@ -1,0 +1,173 @@
+{% load static %}
+{% block content %}
+{% include 'admin/menu.html' %}
+
+<style>
+  .card {
+    border: none;
+    border-radius: 15px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+  }
+
+  .card-header-custom {
+    background: linear-gradient(135deg, #28C76F 0%, #81FBB8 100%);
+    padding: 20px 25px;
+    border-bottom: none;
+  }
+
+  .card-title {
+    color: white !important;
+    margin-bottom: 0 !important;
+    font-weight: 600;
+    font-size: 1.2rem;
+  }
+
+  .table-responsive {
+    padding: 0;
+  }
+
+  .custom-table thead th {
+    border-top: none;
+    border-bottom: 2px solid #eef2f7;
+    color: #6c757d;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    background-color: #f8f9fa;
+    padding: 15px;
+    white-space: nowrap;
+  }
+
+  .custom-table tbody td {
+    padding: 15px;
+    vertical-align: middle;
+    color: #333;
+    border-bottom: 1px solid #eef2f7;
+    font-size: 0.9rem;
+  }
+
+  .custom-table tbody tr:hover {
+    background-color: #f8f9fa;
+    transform: scale(1.001);
+    transition: all 0.2s;
+  }
+
+  .badge-outline-primary {
+    color: #764ba2;
+    border: 1px solid #764ba2;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 0.8rem;
+  }
+
+  .product-img-xs {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-right: 10px;
+    background-color: #e9ecef;
+  }
+</style>
+
+<div class="col-lg-12 grid-margin stretch-card">
+  <div class="card">
+    <div class="card-header-custom">
+      <h4 class="card-title"><i class="mdi mdi-cash-multiple me-2"></i> Transaction History</h4>
+    </div>
+    <div class="card-body p-0">
+      <div class="table-responsive">
+        <table class="table custom-table table-hover">
+          <thead>
+            <tr>
+              <th>Customer</th>
+              <th>Product Details</th>
+              <th>Qty</th>
+              <th>Amount</th>
+              <th>Card Info</th>
+              <th>Date</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for i in result %}
+            <tr>
+              <td>
+                <div class="fw-bold">{{i.uid}}</div>
+              </td>
+              <td>
+                <div class="d-flex align-items-center">
+                  <div class="product-img-xs d-flex align-items-center justify-content-center">
+                    <i class="mdi mdi-shopping text-muted"></i>
+                  </div>
+                  <div>
+                    <div class="text-dark fw-bold">{{i.productname}}</div>
+                    <small class="text-muted">ID: #{{i.id}}</small>
+                  </div>
+                </div>
+              </td>
+              <td>
+                <span class="badge badge-outline-primary">{{i.qty}}</span>
+              </td>
+              <td class="fw-bold text-success">
+                ₹{{i.rate}}
+              </td>
+              <td>
+                <div class="text-muted small"><i class="mdi mdi-credit-card me-1"></i> {{i.cardname}}</div>
+                <div class="small">**** **** **** {{i.cardnumber|slice:"-4:"}}</div>
+                <div class="small text-muted">Exp: {{i.cardyear}}</div>
+              </td>
+              <td>
+                <div class="small"><i class="mdi mdi-calendar-clock me-1"></i> {{i.date}}</div>
+              </td>
+              <td>
+                {% if 'Failed' in i.status %}
+                <span class="badge badge-danger"><i class="mdi mdi-alert-circle"></i> SQL Injection</span>
+                {% else %}
+                <span class="badge badge-success"><i class="mdi mdi-check-circle"></i> Successful</span>
+                {% endif %}
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+<!-- content-wrapper ends -->
+<!-- partial:../../partials/_footer.html -->
+<footer class="footer">
+  <div class="container-fluid d-flex justify-content-between">
+    <span class="text-muted d-block text-center text-sm-start d-sm-inline-block"></span>
+    <span class="float-none float-sm-end mt-1 mt-sm-0 text-end"> <a href="" target="_blank">Developed By
+        nextgenpro</a></span>
+  </div>
+</footer>
+<!-- partial -->
+</div>
+<!-- main-panel ends -->
+</div>
+<!-- page-body-wrapper ends -->
+</div>
+<!-- container-scroller -->
+<!-- plugins:js -->
+<script src="{% static 'admin/vendors/js/vendor.bundle.base.js' %}"></script>
+<!-- endinject -->
+<!-- Plugin js for this page -->
+<!-- End plugin js for this page -->
+<!-- inject:js -->
+<script src="{% static 'admin/js/off-canvas.js' %}"></script>
+<script src="{% static 'admin/js/hoverable-collapse.js' %}"></script>
+<script src="{% static 'admin/js/misc.js' %}"></script>
+<!-- endinject -->
+<!-- Custom js for this page -->
+<!-- End custom js for this page -->
+{% endblock %}
+</body>
+
+</html>

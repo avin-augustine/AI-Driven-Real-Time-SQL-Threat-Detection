@@ -1,0 +1,264 @@
+{% load static %}
+{% block content %}
+{% include 'admin/menu.html' %}
+   
+
+<style>
+    :root {
+        --primary-gradient: linear-gradient(135deg, #da22ff 0%, #9733ee 100%);
+        --glass-bg: rgba(255, 255, 255, 0.95);
+        --input-border: #e0e0e0;
+        --input-focus: #9733ee;
+    }
+
+    .content-wrapper {
+        background: #f8f9fa;
+        min-height: 100vh;
+        padding: 40px 20px;
+    }
+
+    .form-container {
+        max-width: 800px;
+        margin: 0 auto;
+        background: var(--glass-bg);
+        border-radius: 20px;
+        box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+        overflow: hidden;
+        border: 1px solid rgba(255,255,255,0.3);
+    }
+
+    .form-header {
+        background: var(--primary-gradient);
+        padding: 30px;
+        text-align: center;
+        color: white;
+    }
+
+    .form-header i {
+        font-size: 3rem;
+        margin-bottom: 15px;
+        display: block;
+    }
+
+    .form-header h2 {
+        font-weight: 700;
+        letter-spacing: 1px;
+        margin: 0;
+        text-transform: uppercase;
+        font-size: 1.5rem;
+    }
+
+    .form-body {
+        padding: 40px;
+    }
+
+    .form-group {
+        margin-bottom: 25px;
+        position: relative;
+    }
+
+    .form-group label {
+        font-weight: 600;
+        color: #444;
+        margin-bottom: 10px;
+        display: block;
+        font-size: 0.9rem;
+        transition: all 0.3s ease;
+    }
+
+    .form-control {
+        border-radius: 10px !important;
+        border: 2px solid var(--input-border) !important;
+        padding: 12px 15px !important;
+        transition: all 0.3s ease !important;
+        font-size: 1rem !important;
+        height: auto !important;
+        background: #fafafa !important;
+    }
+
+    .form-control:focus {
+        border-color: var(--input-focus) !important;
+        background: #fff !important;
+        box-shadow: 0 5px 15px rgba(151, 51, 238, 0.1) !important;
+    }
+
+    textarea.form-control {
+        resize: none;
+    }
+
+    .file-upload-wrapper {
+        position: relative;
+        background: #f1f1f1;
+        border-radius: 10px;
+        padding: 20px;
+        text-align: center;
+        border: 2px dashed #ccc;
+        transition: 0.3s;
+    }
+
+    .file-upload-wrapper:hover {
+        border-color: var(--input-focus);
+        background: #ebebeb;
+    }
+
+    .submit-btn {
+        background: var(--primary-gradient);
+        border: none;
+        border-radius: 12px;
+        color: white;
+        padding: 15px 40px;
+        font-size: 1.1rem;
+        font-weight: 700;
+        width: 100%;
+        cursor: pointer;
+        transition: all 0.4s ease;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        box-shadow: 0 10px 20px rgba(151, 51, 238, 0.3);
+        margin-top: 20px;
+    }
+
+    .submit-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 15px 30px rgba(151, 51, 238, 0.4);
+        opacity: 0.95;
+    }
+
+    .status-msg {
+        text-align: center;
+        padding: 15px;
+        border-radius: 10px;
+        margin-bottom: 20px;
+        font-weight: 600;
+    }
+
+    .input-icon {
+        position: absolute;
+        right: 15px;
+        top: 42px;
+        color: #aaa;
+        font-size: 1.2rem;
+    }
+</style>
+
+<div class="main-panel">
+    <div class="content-wrapper">
+        <div class="form-container">
+            <div class="form-header">
+                <i class="mdi mdi-car-sports"></i>
+                <h2>Add Premium Toy Car</h2>
+            </div>
+            
+            <div class="form-body">
+                {% if status %}
+                <div class="status-msg" style="color: #28a745; background: rgba(40, 167, 69, 0.1);">
+                    <i class="mdi mdi-check-circle"></i> {{status}}
+                </div>
+                {% endif %}
+
+                <form class="forms-sample" required method="post" action="products" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="input1"><i class="mdi mdi-tag-outline me-1"></i> Product Category</label>
+                                <select required class="form-control" name="product_category" id="input1">
+                                    <option value="" disabled selected>Select Category</option>
+                                    <option value="Vintage">Vintage Classics</option>
+                                    <option value="SUV/Jeep">Mountain SUV / Jeep</option>
+                                    <option value="Racing Cars">High-Speed Racing</option>
+                                    <option value="Limited Editions">Limited Editions</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="input2"><i class="mdi mdi-rename-box me-1"></i> Item Name</label>
+                                <input type="text" required class="form-control" placeholder="" name="item_name" id="input2">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="input3"><i class="mdi mdi-currency-inr me-1"></i> Rate (Price)</label>
+                                <input type="number" min="1001" required class="form-control" placeholder="" name="rate" id="input3">
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="input6"><i class="mdi mdi-package-variant me-1"></i> Stock Quantity</label>
+                                <input type="number" min="1" required class="form-control" placeholder="" name="qty" id="input6">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="input4"><i class="mdi mdi-text-subject me-1"></i> Short Description</label>
+                        <textarea required class="form-control" rows="3" name="description" id="input4" placeholder=""></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="input5"><i class="mdi mdi-image-plus me-1"></i> Product Visual (Image)</label>
+                        <div class="file-upload-wrapper">
+                            <input type="file" required name="image" class="form-control" id="input5" style="border: none !important; background: transparent !important;">
+                            <p class="text-muted small mt-2">Recommended size: 800x600 pixels</p>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="submit-btn">
+                        <i class="mdi mdi-cloud-upload me-2"></i> Launch Product
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   <!-- content-wrapper ends -->
+          <!-- partial:../../partials/_footer.html -->
+          <footer class="footer">
+            <div class="container-fluid d-flex justify-content-between">
+              <span class="text-muted d-block text-center text-sm-start d-sm-inline-block"></span>
+              <span class="float-none float-sm-end mt-1 mt-sm-0 text-end">  <a href="" target="_blank">Developed By nextgenpro</a></span>
+            </div>
+          </footer>
+          <!-- partial -->
+        </div>
+        <!-- main-panel ends -->
+      </div>
+      <!-- page-body-wrapper ends -->
+    </div>
+    <!-- container-scroller -->
+    <!-- plugins:js -->
+    <script src="{% static 'admin/vendors/js/vendor.bundle.base.js' %}"></script>
+    <!-- endinject -->
+    <!-- Plugin js for this page -->
+    <!-- End plugin js for this page -->
+    <!-- inject:js -->
+    <script src="{% static 'admin/js/off-canvas.js' %}"></script>
+    <script src="{% static 'admin/js/hoverable-collapse.js' %}"></script>
+    <script src="{% static 'admin/js/misc.js' %}"></script>
+    <!-- endinject -->
+    <!-- Custom js for this page -->
+    <!-- End custom js for this page -->
+  {% endblock %}
+  </body>
+</html>

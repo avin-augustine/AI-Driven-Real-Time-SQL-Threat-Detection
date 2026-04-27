@@ -1,0 +1,88 @@
+
+{% load static %}
+{% include 'header.html' %}
+
+
+		<div class="breadcrumbs">
+			<div class="container">
+				<div class="row">
+					<div class="col">
+						<p class="bread"><span><a href="{% url 'home' %}">Home</a></span> / <span>Feedback</span></p>
+					</div>
+				</div>
+			</div>
+		</div>
+
+
+		<div id="colorlib-contact">
+			<div class="container">
+			
+				<div class="row">
+					<div class="col-md-6">
+						<div class="contact-wrap">
+							<h3>Feedback Here</h3>
+							<form action="adduserfeedbacksubmit" class="contact-form" method="POST">
+							{% csrf_token %}
+							<h3 style='color:red;'>{{status}}</h3>
+								
+								
+								<div class="row">
+
+									<div class="col-sm-6">
+										<div class="form-group">
+											<label for="message">Feedback</label>
+											<input type="text" name="feedback" id="message" required class="form-control" placeholder="Enter Feedback">
+										</div>
+									</div>
+									
+									</div>
+								
+								
+									
+									
+									
+									<div class="col-sm-12">
+									<div class="col-sm-12">
+										<div class="form-group">
+											<input type="submit" name="submit" value="Submit" class="btn btn-primary">
+										</div>
+									</div>
+								</div>
+							</form>		
+						</div>
+					</div>
+					
+				</div>
+			</div>
+		</div>
+		<div id="colorlib-contact">
+			<div class="container">
+			
+				<div class="row">
+					<div class="col-md-12">
+						<div class="contact-wrap">
+							<h3>View Feedback </h3>
+							<table class="table">
+							<tr>
+							<th>No</th>
+							<th>Date</th>
+							<th>Feedback</th>
+							
+							</tr>
+							{% for i in result %}
+							<tr>
+							<td>{{i.id}}</td>
+							<td>{{i.date}}</td>
+							<td>{{i.feedback}}</td>
+							
+							</tr>
+							{% endfor %}
+							</table>
+						</div>
+					</div>
+					
+				</div>
+			</div>
+		</div>
+{% include 'footer.html' %}
+

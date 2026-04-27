@@ -1,0 +1,152 @@
+{% load static %}
+{% include 'header.html' %}
+
+<aside id="colorlib-hero">
+	<div class="flexslider">
+		<ul class="slides">
+			<li style="background-image: url({% static 'images/toy_car_1.png' %});">
+				<div class="overlay"></div>
+				<div class="container-fluid">
+					<div class="row">
+						<div class="col-sm-6 offset-sm-3 text-center slider-text">
+							<div class="slider-text-inner">
+								<div class="desc">
+									<h1 class="head-1" style="color: #f8f9fa;">Premium</h1>
+									<h2 class="head-2" style="color: #f8f9fa;">Toy</h2>
+									<h2 class="head-3" style="color: #f8f9fa;">Cars</h2>
+									<p class="category" style="color: #f8f9fa;"><span>Exclusive collection</span></p>
+									<p><a href="#" class="btn btn-primary">Shop Collection</a></p>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</li>
+			<li style="background-image: url({% static 'images/toy_car_2.png' %});">
+				<div class="overlay"></div>
+				<div class="container-fluid">
+					<div class="row">
+						<div class="col-sm-6 offset-sm-3 text-center slider-text">
+							<div class="slider-text-inner">
+								<div class="desc">
+									<h1 class="head-1" style="color: #f8f9fa;">Huge</h1>
+									<h2 class="head-2" style="color: #f8f9fa;">Sale</h2>
+									<h2 class="head-3" style="color: #f8f9fa;"><strong class="font-weight-bold">50%</strong> Off</h2>
+									<p class="category" style="color: #f8f9fa;"><span>Collector's items</span></p>
+									<p><a href="#" class="btn btn-primary">Shop Collection</a></p>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</li>
+			<li style="background-image: url({% static 'images/toy_car_3.png' %});">
+				<div class="overlay"></div>
+				<div class="container-fluid">
+					<div class="row">
+						<div class="col-sm-6 offset-sm-3 text-center slider-text">
+							<div class="slider-text-inner">
+								<div class="desc">
+									<h1 class="head-1">New</h1>
+									<h2 class="head-2">Arrival</h2>
+									<h2 class="head-3">up to <strong class="font-weight-bold">30%</strong> off</h2>
+									<p class="category"><span>Advanced RC and Die-cast</span></p>
+									<p><a href="#" class="btn btn-primary">Shop Collection</a></p>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</li>
+		</ul>
+	</div>
+</aside>
+<div class="colorlib-intro">
+	<div class="container">
+		<div class="row">
+			<div class="col-sm-12 text-center">
+				<h2 class="intro">It started with a simple idea: Create quality, well-designed products that I wanted
+					myself.</h2>
+			</div>
+		</div>
+	</div>
+</div>
+<div class="colorlib-product">
+	<div class="container-fluid">
+		<div class="row">
+			<div class="col-sm-6 text-center">
+				<div class="featured">
+					<a href="men" class="featured-img"
+						style="background-image: url({% static 'images/toy_car_1.png' %});"></a>
+					<div class="desc">
+						<h2><a href="#" style="color: #f8f9fa;">Shop Premium Die-cast</a></h2>
+					</div>
+				</div>
+			</div>
+			<div class="col-sm-6 text-center">
+				<div class="featured">
+					<a href="women" class="featured-img"
+						style="background-image: url({% static 'images/toy_car_2.png' %});"></a>
+					<div class="desc">
+						<h2><a href="#" style="color: #f8f9fa;">Shop Classic Vintage</a></h2>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+
+
+	<div class="colorlib-partner">
+		<div class="container">
+			<div class="row">
+				<div class="col-sm-8 offset-sm-2 text-center colorlib-heading colorlib-heading-sm">
+					<h2>Trusted Partners</h2>
+				</div>
+			</div>
+			<div class="row">
+				<div class="col partner-col text-center">
+					<img src="{% static 'images/brand_hotwheels.png' %}" class="img-fluid" alt="Hot Wheels">
+				</div>
+				<div class="col partner-col text-center">
+					<img src="{% static 'images/brand_matchbox.png' %}" class="img-fluid" alt="Matchbox">
+				</div>
+				<div class="col partner-col text-center">
+					<img src="{% static 'images/brand_maisto.png' %}" class="img-fluid" alt="Maisto">
+				</div>
+				<div class="col partner-col text-center">
+					<img src="{% static 'images/brand_bburago.png' %}" class="img-fluid" alt="Bburago">
+				</div>
+				<div class="col partner-col text-center">
+					<img src="{% static 'images/brand_tomica.png' %}" class="img-fluid" alt="Tomica">
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<script>
+		// Check for purchased product ID and remove from cart
+		document.addEventListener('DOMContentLoaded', function () {
+			const urlParams = new URLSearchParams(window.location.search);
+			const purchasedPid = urlParams.get('purchased_pid');
+
+			if (purchasedPid) {
+				// Show success alert
+				alert("Payment is successful!");
+				var cart = JSON.parse(localStorage.getItem('shoppingCart') || '[]');
+				// Filter out the purchased item
+				var updatedCart = cart.filter(item => item.id !== purchasedPid);
+
+				if (cart.length !== updatedCart.length) {
+					localStorage.setItem('shoppingCart', JSON.stringify(updatedCart));
+					console.log("Removed purchased item " + purchasedPid + " from cart");
+
+					// Update cart count if element exists
+					var cartCount = document.getElementById('cartCount');
+					if (cartCount) cartCount.textContent = updatedCart.reduce((sum, item) => sum + item.quantity, 0);
+				}
+			}
+		});
+	</script>
+	{% include 'footer.html' %}

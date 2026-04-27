@@ -1,0 +1,199 @@
+{% load static %}
+{% block content %}
+{% include 'admin/menu.html' %}
+
+<style>
+  .card {
+    border: none;
+    border-radius: 15px;
+    box-shadow: 0 0 25px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+  }
+
+  .card-header-custom {
+    background: linear-gradient(45deg, #4158D0 0%, #C850C0 46%, #FFCC70 100%);
+    padding: 25px;
+    border-bottom: none;
+  }
+
+  .card-title {
+    color: white !important;
+    margin-bottom: 0 !important;
+    font-weight: 600;
+    font-size: 1.3rem;
+    display: flex;
+    align-items: center;
+  }
+
+  .form-group label {
+    font-weight: 500;
+    color: #344767;
+    margin-bottom: 8px;
+  }
+
+  .form-control {
+    border: 1px solid #e9ecef;
+    padding: 12px 15px;
+    border-radius: 8px;
+    transition: all 0.3s;
+    font-size: 0.9rem;
+  }
+
+  .form-control:focus {
+    border-color: #C850C0;
+    box-shadow: 0 0 0 0.2rem rgba(200, 80, 192, 0.25);
+  }
+
+  .btn-gradient-primary {
+    background: linear-gradient(45deg, #4158D0, #C850C0);
+    border: none;
+    padding: 12px 30px;
+    font-weight: 600;
+    border-radius: 8px;
+    transition: all 0.3s;
+    color: white;
+  }
+
+  .btn-gradient-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(65, 88, 208, 0.4);
+    color: white;
+  }
+</style>
+
+<div class="col-md-9 grid-margin stretch-card mx-auto">
+  <div class="card">
+    <div class="card-header-custom">
+      <h4 class="card-title"><i class="mdi mdi-plus-circle-outline me-2"></i> Add New Product</h4>
+    </div>
+    <div class="card-body p-4">
+      <form class="forms-sample" required method="post" action="products" enctype="multipart/form-data">
+        {% csrf_token %}
+        {% if status %}
+        <div class="alert alert-danger mb-4" role="alert">
+          <i class="mdi mdi-alert-circle me-2"></i> {{status}}
+        </div>
+        {% endif %}
+
+        <div class="row">
+          <div class="col-md-6">
+            <div class="form-group mb-4">
+              <label for="input1"><i class="mdi mdi-shape-outline me-1"></i> Product Category</label>
+              <select required class="form-control" name="product_category" id="input1">
+                <option value="" disabled selected>Select Category</option>
+                <option value="Women">Women</option>
+                <option value="Men">Men</option>
+              </select>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="form-group mb-4">
+              <label for="input2"><i class="mdi mdi-tag-outline me-1"></i> Item Name</label>
+              <input type="text" required class="form-control" placeholder="Enter product name" name="item_name"
+                id="input2">
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-md-6">
+            <div class="form-group mb-4">
+              <label for="input3"><i class="mdi mdi-currency-inr me-1"></i> Rate (₹)</label>
+              <input type="number" min="1" required class="form-control" placeholder="0.00" name="rate" id="input3">
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="form-group mb-4">
+              <label for="input6"><i class="mdi mdi-format-list-numbered me-1"></i> Quantity</label>
+              <input type="number" min="1" required class="form-control" placeholder="0" name="qty" id="input6">
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-md-6">
+            <div class="form-group mb-4">
+              <label for="input_size"><i class="mdi mdi-ruler me-1"></i> Size</label>
+              <select required class="form-control" name="size" id="input_size">
+                <option value="" disabled selected>Select Size</option>
+                {% for i in res %}
+                <option value="{{i.size}}">{{i.size}}</option>
+                {% endfor %}
+              </select>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="form-group mb-4">
+              <label for="input5"><i class="mdi mdi-image-outline me-1"></i> Product Image</label>
+              <input type="file" required name="image" class="form-control" id="input5">
+              <small class="text-muted mt-1 d-block">Upload high quality jpeg/png image</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group mb-4">
+          <label for="input4"><i class="mdi mdi-text-short me-1"></i> Description</label>
+          <textarea required class="form-control" rows="4" placeholder="Enter detailed product description..."
+            name="description" id="input4"></textarea>
+        </div>
+
+        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+          <button type="submit" class="btn btn-gradient-primary"><i class="mdi mdi-check-circle-outline me-1"></i>
+            Submit Product</button>
+          <button type="reset" class="btn btn-light ms-2">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- content-wrapper ends -->
+<!-- partial:../../partials/_footer.html -->
+<footer class="footer">
+  <div class="container-fluid d-flex justify-content-between">
+    <span class="text-muted d-block text-center text-sm-start d-sm-inline-block"></span>
+    <span class="float-none float-sm-end mt-1 mt-sm-0 text-end"> <a href="" target="_blank">Developed By
+        nextgenpro</a></span>
+  </div>
+</footer>
+<!-- partial -->
+</div>
+<!-- main-panel ends -->
+</div>
+<!-- page-body-wrapper ends -->
+</div>
+<!-- container-scroller -->
+<!-- plugins:js -->
+<script src="{% static 'admin/vendors/js/vendor.bundle.base.js' %}"></script>
+<!-- endinject -->
+<!-- Plugin js for this page -->
+<!-- End plugin js for this page -->
+<!-- inject:js -->
+<script src="{% static 'admin/js/off-canvas.js' %}"></script>
+<script src="{% static 'admin/js/hoverable-collapse.js' %}"></script>
+<script src="{% static 'admin/js/misc.js' %}"></script>
+<!-- endinject -->
+<!-- Custom js for this page -->
+<!-- End custom js for this page -->
+{% endblock %}
+</body>
+
+</html>

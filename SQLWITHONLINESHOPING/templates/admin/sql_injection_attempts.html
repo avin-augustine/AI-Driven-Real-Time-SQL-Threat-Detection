@@ -1,0 +1,198 @@
+{% load static %}
+{% block content %}
+{% include 'admin/menu.html' %}
+
+<style>
+    .card {
+        border: none;
+        border-radius: 15px;
+        box-shadow: 0 0 20px rgba(0, 0, 0, 0.05);
+        overflow: hidden;
+    }
+
+    .card-header-warning {
+        background: linear-gradient(87deg, #f5365c 0, #f56036 100%);
+        padding: 20px 25px;
+        border-bottom: none;
+    }
+
+    .card-title {
+        color: white !important;
+        margin-bottom: 0 !important;
+        font-weight: 600;
+        font-size: 1.2rem;
+    }
+
+    .card-description {
+        color: rgba(255, 255, 255, 0.8) !important;
+        font-size: 0.9rem;
+    }
+
+    .table-responsive {
+        padding: 0;
+    }
+
+    .custom-table thead th {
+        border-top: none;
+        border-bottom: 2px solid #eef2f7;
+        color: #6c757d;
+        font-weight: 600;
+        text-transform: uppercase;
+        font-size: 0.8rem;
+        background-color: #f8f9fa;
+        padding: 15px;
+        white-space: nowrap;
+    }
+
+    .custom-table tbody td {
+        padding: 15px;
+        vertical-align: middle;
+        color: #333;
+        border-bottom: 1px solid #eef2f7;
+        font-size: 0.9rem;
+    }
+
+    .custom-table tbody tr:hover {
+        background-color: #f8f9fa;
+        transform: scale(1.001);
+        transition: all 0.2s;
+    }
+
+    .badge-danger-soft {
+        background-color: rgba(245, 54, 92, 0.1);
+        color: #f5365c;
+        border: 1px solid rgba(245, 54, 92, 0.2);
+        padding: 5px 10px;
+        border-radius: 4px;
+        font-size: 0.8rem;
+    }
+
+    .code-snippet {
+        font-family: 'Courier New', Courier, monospace;
+        background-color: #f8f9fa;
+        padding: 2px 5px;
+        border-radius: 4px;
+        color: #d63384;
+        font-size: 0.85rem;
+    }
+</style>
+
+<div class="col-lg-12 grid-margin stretch-card">
+    <div class="card">
+        <div class="card-header-warning">
+            <h4 class="card-title"><i class="mdi mdi-shield-alert me-2"></i> Security Logs</h4>
+            <p class="card-description mb-0 mt-1">Real-time monitoring of potential SQL injection attempts</p>
+        </div>
+        <div class="card-body p-0">
+            {% if result %}
+            <div class="table-responsive">
+                <table class="table custom-table table-hover">
+                    <thead>
+                        <tr>
+                            <th>Time</th>
+                            <th>User/Email</th>
+                            <th>Threat Vector</th>
+                            <th>Type</th>
+                            <th>Source IP</th>
+                            <th>Details</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for i in result %}
+                        <tr>
+                            <td>
+                                <div class="text-muted small"><i class="mdi mdi-clock-outline me-1"></i> {{i.timestamp}}
+                                </div>
+                            </td>
+                            <td>
+                                <div class="fw-bold">{{i.user_name}}</div>
+                                <div class="text-muted small">{{i.user_email}}</div>
+                            </td>
+                            <td style="max-width: 250px;">
+                                <div class="code-snippet text-truncate" title="{{i.attempted_input}}">
+                                    {{i.attempted_input}}
+                                </div>
+                            </td>
+                            <td>
+                                <span class="badge badge-danger-soft">{{i.attempt_type}}</span>
+                            </td>
+                            <td>
+                                <div class="d-flex align-items-center">
+                                    <i class="mdi mdi-laptop-chromebook me-1 text-muted"></i> {{i.ip_address}}
+                                </div>
+                            </td>
+                            <td>
+                                <span class="text-muted small">{{i.details}}</span>
+                            </td>
+                            <td>
+                                {% if i.user_id and i.user_id != 'Unknown' and i.user_id != 'Unknown User' %}
+                                {% if i.user_status == 'disabled' %}
+                                <button class="btn btn-secondary btn-sm" disabled>Blocked</button>
+                                <a href="{% url 'enable_user' id=i.user_id %}"
+                                    class="btn btn-outline-success btn-sm ms-1"
+                                    onclick="return confirm('Are you sure you want to unblock this user?');">Unblock</a>
+                                {% else %}
+                                <a href="{% url 'disable_user' id=i.user_id %}" class="btn btn-outline-danger btn-sm"
+                                    onclick="return confirm('Are you sure you want to block this user due to suspicious activity?');">
+                                    <i class="mdi mdi-block-helper me-1"></i> Block
+                                </a>
+                                {% endif %}
+                                {% else %}
+                                <button class="btn btn-outline-secondary btn-sm" disabled
+                                    title="No active user account to block">
+                                    <i class="mdi mdi-block-helper me-1"></i> Block
+                                </button>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <div class="text-center py-5">
+                <i class="mdi mdi-shield-check text-success" style="font-size: 4rem; opacity: 0.8;"></i>
+                <h4 class="mt-3 text-success">System Secure</h4>
+                <p class="text-muted">No suspicious activities or SQL injection attempts detected.</p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+</div>
+
+
+
+<!-- content-wrapper ends -->
+<!-- partial:../../partials/_footer.html -->
+<footer class="footer">
+    <div class="container-fluid d-flex justify-content-between">
+        <span class="text-muted d-block text-center text-sm-start d-sm-inline-block"></span>
+        <span class="float-none float-sm-end mt-1 mt-sm-0 text-end"> <a href="" target="_blank">Developed By
+                nextgenpro</a></span>
+    </div>
+</footer>
+<!-- partial -->
+</div>
+<!-- main-panel ends -->
+</div>
+<!-- page-body-wrapper ends -->
+</div>
+<!-- container-scroller -->
+<!-- plugins:js -->
+<script src="{% static 'admin/vendors/js/vendor.bundle.base.js' %}"></script>
+<!-- endinject -->
+<!-- Plugin js for this page -->
+<!-- End plugin js for this page -->
+<!-- inject:js -->
+<script src="{% static 'admin/js/off-canvas.js' %}"></script>
+<script src="{% static 'admin/js/hoverable-collapse.js' %}"></script>
+<script src="{% static 'admin/js/misc.js' %}"></script>
+<!-- endinject -->
+<!-- Custom js for this page -->
+<!-- End custom js for this page -->
+{% endblock %}
+</body>
+
+</html>

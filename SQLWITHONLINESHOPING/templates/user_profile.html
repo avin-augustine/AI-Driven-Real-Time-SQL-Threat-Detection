@@ -1,0 +1,124 @@
+{% load static %}
+{% include 'header.html' %}
+
+<div class="breadcrumbs">
+    <div class="container">
+        <div class="row">
+            <div class="col">
+                <p class="bread"><span><a href="{% url 'home' %}">Home</a></span> / <span>User Profile</span></p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="colorlib-contact">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-8 offset-md-2">
+                <div class="contact-wrap"
+                    style="border: 1px solid #e0e0e0; padding: 40px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); background: white;">
+                    <div style="text-align: center; margin-bottom: 30px;">
+                        <div
+                            style="width: 80px; height: 80px; background: #88c8bc; border-radius: 50%; margin: 0 auto 15px; display: flex; align-items: center; justify-content: center;">
+                            <i class="fa fa-user" style="font-size: 40px; color: white;"></i>
+                        </div>
+                        <h3 style="margin-bottom: 5px;">My Profile</h3>
+                        <p style="color: #666;">Manage your account and security status</p>
+                    </div>
+
+                    <!-- Security Dashboard Section -->
+                    <div class="security-overview" style="margin-bottom: 40px; background: #f9f9f9; padding: 25px; border-radius: 12px; border-left: 5px solid #88c8bc;">
+                        <h4 style="margin-top: 0; color: #333; font-weight: 600;"><i class="fa fa-shield" style="color: #88c8bc; margin-right: 10px;"></i> Security Overview</h4>
+                        <div class="row" style="margin-top: 20px;">
+                            <div class="col-md-4 text-center">
+                                <div style="font-size: 24px; font-weight: 700; color: {% if safety_score > 70 %}#28a745{% elif safety_score > 40 %}#ffc107{% else %}#dc3545{% endif %};">
+                                    {{ safety_score }}%
+                                </div>
+                                <div style="font-size: 12px; color: #777; text-transform: uppercase; letter-spacing: 1px;">Safety Score</div>
+                            </div>
+                            <div class="col-md-4 text-center" style="border-left: 1px solid #ddd; border-right: 1px solid #ddd;">
+                                <div style="font-size: 24px; font-weight: 700; color: #333;">
+                                    {{ user_threats }}
+                                </div>
+                                <div style="font-size: 12px; color: #777; text-transform: uppercase; letter-spacing: 1px;">Threats Blocked</div>
+                            </div>
+                            <div class="col-md-4 text-center">
+                                <div style="font-size: 24px; font-weight: 700; color: #88c8bc;">
+                                    {{ detection_rate }}%
+                                </div>
+                                <div style="font-size: 12px; color: #777; text-transform: uppercase; letter-spacing: 1px;">System Detection Rate</div>
+                            </div>
+                        </div>
+                        <div class="progress" style="height: 8px; margin-top: 20px; background-color: #eee; border-radius: 4px;">
+                            <div class="progress-bar" role="progressbar" style="width: {{ safety_score }}%; background-color: {% if safety_score > 70 %}#28a745{% elif safety_score > 40 %}#ffc107{% else %}#dc3545{% endif %};" aria-valuenow="{{ safety_score }}" aria-valuemin="0" aria-valuemax="100"></div>
+                        </div>
+                        <p style="font-size: 11px; color: #888; margin-top: 10px; margin-bottom: 0;">
+                            <i class="fa fa-info-circle"></i> Our AI-powered system has detected and neutralized {{ total_threats }} total attempts across the network.
+                        </p>
+                    </div>
+
+                    {% if status %}
+                    <div class="alert alert-success" style="border-radius: 8px; text-align: center;">
+                        <i class="fa fa-check-circle"></i> {{ status }}
+                    </div>
+                    {% endif %}
+
+
+                    <form action="{% url 'update_profile' %}" method="POST" class="contact-form">
+                        {% csrf_token %}
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="name" style="font-weight: 500; color: #333;"><i
+                                            class="fa fa-user-circle-o" style="margin-right: 5px; color: #88c8bc;"></i>
+                                        Name</label>
+                                    <input type="text" name="name" id="name" class="form-control"
+                                        value="{{ user.name }}" required style="border-radius: 5px; height: 45px;">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="email" style="font-weight: 500; color: #333;"><i
+                                            class="fa fa-envelope-o" style="margin-right: 5px; color: #88c8bc;"></i>
+                                        Email</label>
+                                    <input type="email" name="email" id="email" class="form-control"
+                                        value="{{ user.email }}" required style="border-radius: 5px; height: 45px;">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="phone_number" style="font-weight: 500; color: #333;"><i
+                                            class="fa fa-phone" style="margin-right: 5px; color: #88c8bc;"></i> Phone
+                                        Number</label>
+                                    <input type="text" name="phone_number" id="phone_number" class="form-control"
+                                        value="{{ user.phone_number }}" required
+                                        style="border-radius: 5px; height: 45px;">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="password" style="font-weight: 500; color: #333;"><i class="fa fa-lock"
+                                            style="margin-right: 5px; color: #88c8bc;"></i> Password</label>
+                                    <input type="text" name="password" id="password" class="form-control"
+                                        value="{{ user.password }}" required style="border-radius: 5px; height: 45px;">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row" style="margin-top: 20px;">
+                            <div class="col-md-12 text-center">
+                                <div class="form-group">
+                                    <button type="submit" class="btn btn-primary"
+                                        style="padding: 12px 30px; font-size: 16px; border-radius: 30px; min-width: 180px;">
+                                        <i class="fa fa-save"></i> Update Profile
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% include 'footer.html' %}

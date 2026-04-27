@@ -1,0 +1,482 @@
+{% load static %}
+{% include 'header1.html' %}
+<div class="breadcrumbs">
+	<div class="container">
+		<div class="row">
+			<div class="col">
+				<p class="bread"><span><a href="{% url 'home' %}">Home</a></span> / <span>Product Details</span></p>
+			</div>
+		</div>
+	</div>
+</div>
+
+
+<div class="colorlib-product">
+	<div class="container">
+		<div class="row row-pb-lg product-detail-wrap">
+			<div class="col-sm-8">
+				<div class="owl-carousel">
+					<div class="item">
+						<div class="product-entry border">
+							<a href="#" class="prod-img">
+								<img src="../media/{{result.image}}" class="img-fluid"
+									alt="Free html5 bootstrap 4 template">
+							</a>
+						</div>
+					</div>
+					<div class="item">
+						<div class="product-entry border">
+							<a href="#" class="prod-img">
+								<img src="../media/{{result.image}}" class="img-fluid"
+									alt="Free html5 bootstrap 4 template">
+							</a>
+						</div>
+					</div>
+					<div class="item">
+						<div class="product-entry border">
+							<a href="#" class="prod-img">
+								<img src="../media/{{result.image}}" class="img-fluid"
+									alt="Free html5 bootstrap 4 template">
+							</a>
+						</div>
+					</div>
+					<div class="item">
+						<div class="product-entry border">
+							<a href="#" class="prod-img">
+								<img src="../media/{{result.image}}" class="img-fluid"
+									alt="Free html5 bootstrap 4 template">
+							</a>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="col-sm-4">
+				<div class="product-desc">
+					<h3>{{result.item_name}}</h3>
+					<p class="price">
+						<span id="displayPrice">₹{{result.rate}}.00</span>
+
+					</p>
+					<p>
+						{{result.description}}</p>
+					<div class="size-wrap">
+						<div class="block-26 mb-2">
+							<h4>Size</h4>
+							<ul>
+
+								<li><a href="#">{{result.size}}</a></li>
+
+							</ul>
+						</div>
+
+					</div>
+					{% if request.session.uid %}
+					<div class="input-group mb-4">
+						<span class="input-group-btn">
+							Quantity
+						</span>
+						<input type="number" id="quantity" name="quantity_visible" class="form-control input-number"
+							value="1" required min="1" max="{{result.qty}}" onchange="updatePrice()"
+							oninput="updatePrice()">
+						<input type="hidden" id="calc_price" value="{{result.rate}}">
+						<script>
+							function updatePrice() {
+								var quantity = document.getElementById('quantity').value;
+								var price = document.getElementById('calc_price').value;
+								var total = quantity * price;
+								var displayElement = document.getElementById('displayPrice');
+								if (displayElement) {
+									displayElement.textContent = '₹' + total + '.00';
+								}
+							}
+						</script>
+						<span class="input-group-btn ml-1">
+
+						</span>
+					</div>
+					{% endif %}
+				</div>
+			</div>
+
+
+			<!----payment details-->
+
+			{% if request.session.uid %}
+			<form id="payment-form" method="POST" action="addpay">
+				{% csrf_token %}
+				<input type="hidden" id="hidden_quantity" name="quantity" value="1">
+				<div class="row">
+					<div class="col-lg-8">
+						<h3 style="color:red !important; font-weight:bold; margin-bottom:20px;">{{status}}</h3>
+						{% if status %}
+						<script>
+							alert("{{status}}");
+						</script>
+						{% endif %}
+						<h2>Billing Details</h2>
+						<div class="row">
+
+							<script>
+								function updatePrice() {
+									var quantity = document.getElementById('quantity').value;
+									var price = document.getElementById('productPrice').value;
+									var total = quantity * price;
+
+									// Update the display
+									var displayElement = document.getElementById('displayPrice');
+									if (displayElement) {
+										displayElement.textContent = '₹' + total + '.00';
+									}
+								}
+							</script>
+							<div class="col-md-6">
+								<div class="form-group">
+									<label for="fname">Card Name</label>
+									<input type="text" id="fname" name="cardname" required class="form-control"
+										placeholder="Your Card Name">
+								</div>
+							</div>
+							<div class="col-md-6">
+								<div class="form-group">
+									<label for="lname">Card Number</label>
+									<input type="text" id="lname" name="cardnumber" required class="form-control"
+										placeholder="Your Card Number" minlength="14" maxlength="14" pattern="\d{14}"
+										title="Card number must be exactly 14 digits">
+								</div>
+							</div>
+
+							<div class="col-md-12">
+								<div class="form-group">
+									<label for="cardyear">Card Year</label>
+									<input type="text" id="cardyear" name="cardyear" required class="form-control"
+										placeholder="YYYY" maxlength="4" minlength="4" pattern="\d{4}"
+										title="Enter a valid 4-digit year">
+								</div>
+							</div>
+
+							<div class="col-md-6">
+								<div class="form-group">
+									<label for="fname">Card Month</label>
+									<input type="text" id="address" required name="cardmonth" class="form-control"
+										placeholder="MM">
+
+
+									<label for="fname">CVV</label>
+									<input type="text" id="address" name="cvv" required class="form-control"
+										placeholder="Enter Cvv">
+									<input type="hidden" id="address" value="{{result.id}}" name="pid" required
+										class="form-control" placeholder="Enter Your Address">
+									<input type="hidden" id="address" value="{{result.rate}}" name="rate" required
+										class="form-control" placeholder="Enter Your Address">
+								</div>
+							</div>
+
+
+
+
+
+						</div>
+					</div>
+
+					<div class="col-lg-4">
+						<div class="row">
+
+
+							<div class="w-100"></div>
+
+							<div class="col-md-12">
+								<div class="cart-detail">
+									<h2>Card Type</h2>
+									<div class="form-group">
+										<div class="col-md-12">
+											<div class="radio">
+												<label><input type="radio" value="Credit" required name="optradio">
+													Credit</label>
+											</div>
+										</div>
+									</div>
+									<div class="form-group">
+										<div class="col-md-12">
+											<div class="radio">
+												<label><input type="radio" value="Debit" required
+														name="optradio">Debit</label>
+											</div>
+										</div>
+									</div>
+									<div class="form-group">
+										<div class="col-md-12">
+											<div class="btn">
+												<button type="button" onclick="addToCart()" class="btn btn-success"
+													style="margin-right: 10px; min-width: 150px; padding: 10px 20px;">
+													<i class="fa fa-shopping-cart"></i> Add to Cart
+												</button>
+												<button type="button" onclick="submitPay()" class="btn btn-danger"
+													style="min-width: 150px; padding: 10px 20px;">
+													<i class="fa fa-credit-card"></i> Pay
+												</button>
+												<input type="hidden" id="productId" value="{{result.id}}">
+												<input type="hidden" id="productName" value="{{result.item_name}}">
+												<input type="hidden" id="productPrice" value="{{result.rate}}">
+												<input type="hidden" id="productImage" value="{{result.image}}">
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+
+			</form>
+			{% else %}
+			<div class="alert alert-info mt-4">
+				<h4>Login Required</h4>
+				<p>To purchase this product, please <a href="/login">login</a> to your account.</p>
+				<p>You can still view all product details as a guest.</p>
+			</div>
+			{% endif %}
+
+			<!--<div class="row">
+					<div class="col-sm-12">
+						<div class="row">
+							<div class="col-md-12 pills">
+								<div class="bd-example bd-example-tabs">
+								  <ul class="nav nav-pills mb-3" id="pills-tab" role="tablist">
+
+								    <li class="nav-item">
+								      <a class="nav-link active" id="pills-description-tab" data-toggle="pill" href="#pills-description" role="tab" aria-controls="pills-description" aria-expanded="true">Description</a>
+								    </li>
+								    <li class="nav-item">
+								      <a class="nav-link" id="pills-manufacturer-tab" data-toggle="pill" href="#pills-manufacturer" role="tab" aria-controls="pills-manufacturer" aria-expanded="true">Manufacturer</a>
+								    </li>
+								    <li class="nav-item">
+								      <a class="nav-link" id="pills-review-tab" data-toggle="pill" href="#pills-review" role="tab" aria-controls="pills-review" aria-expanded="true">Review</a>
+								    </li>
+								  </ul>
+
+								  <div class="tab-content" id="pills-tabContent">
+								    <div class="tab-pane border fade show active" id="pills-description" role="tabpanel" aria-labelledby="pills-description-tab">
+								      <p>Even the all-powerful Pointing has no control about the blind texts it is an almost unorthographic life One day however a small line of blind text by the name of Lorem Ipsum decided to leave for the far World of Grammar.</p>
+										<p>When she reached the first hills of the Italic Mountains, she had a last view back on the skyline of her hometown Bookmarksgrove, the headline of Alphabet Village and the subline of her own road, the Line Lane. Pityful a rethoric question ran over her cheek, then she continued her way.</p>
+										<ul>
+											<li>The Big Oxmox advised her not to do so</li>
+											<li>Because there were thousands of bad Commas</li>
+											<li>Wild Question Marks and devious Semikoli</li>
+											<li>She packed her seven versalia</li>
+											<li>tial into the belt and made herself on the way.</li>
+										</ul>
+								    </div>
+
+								    <div class="tab-pane border fade" id="pills-manufacturer" role="tabpanel" aria-labelledby="pills-manufacturer-tab">
+								      <p>Even the all-powerful Pointing has no control about the blind texts it is an almost unorthographic life One day however a small line of blind text by the name of Lorem Ipsum decided to leave for the far World of Grammar.</p>
+										<p>When she reached the first hills of the Italic Mountains, she had a last view back on the skyline of her hometown Bookmarksgrove, the headline of Alphabet Village and the subline of her own road, the Line Lane. Pityful a rethoric question ran over her cheek, then she continued her way.</p>
+								    </div>
+
+								    <div class="tab-pane border fade" id="pills-review" role="tabpanel" aria-labelledby="pills-review-tab">
+								      <div class="row">
+								   		<div class="col-md-8">
+								   			<h3 class="head">23 Reviews</h3>
+								   			<div class="review">
+										   		<div class="user-img" style="background-image: url(images/person1.jpg)"></div>
+										   		<div class="desc">
+										   			<h4>
+										   				<span class="text-left">Jacob Webb</span>
+										   				<span class="text-right">14 March 2018</span>
+										   			</h4>
+										   			<p class="star">
+										   				<span>
+										   					<i class="icon-star-full"></i>
+										   					<i class="icon-star-full"></i>
+										   					<i class="icon-star-full"></i>
+										   					<i class="icon-star-half"></i>
+										   					<i class="icon-star-empty"></i>
+									   					</span>
+									   					<span class="text-right"><a href="#" class="reply"><i class="icon-reply"></i></a></span>
+										   			</p>
+										   			<p>When she reached the first hills of the Italic Mountains, she had a last view back on the skyline of her hometown Bookmarksgrov</p>
+										   		</div>
+										   	</div>
+										   	<div class="review">
+										   		<div class="user-img" style="background-image: url(images/person2.jpg)"></div>
+										   		<div class="desc">
+										   			<h4>
+										   				<span class="text-left">Jacob Webb</span>
+										   				<span class="text-right">14 March 2018</span>
+										   			</h4>
+										   			<p class="star">
+										   				<span>
+										   					<i class="icon-star-full"></i>
+										   					<i class="icon-star-full"></i>
+										   					<i class="icon-star-full"></i>
+										   					<i class="icon-star-half"></i>
+										   					<i class="icon-star-empty"></i>
+									   					</span>
+									   					<span class="text-right"><a href="#" class="reply"><i class="icon-reply"></i></a></span>
+										   			</p>
+										   			<p>When she reached the first hills of the Italic Mountains, she had a last view back on the skyline of her hometown Bookmarksgrov</p>
+										   		</div>
+										   	</div>
+										   	<div class="review">
+										   		<div class="user-img" style="background-image: url(images/person3.jpg)"></div>
+										   		<div class="desc">
+										   			<h4>
+										   				<span class="text-left">Jacob Webb</span>
+										   				<span class="text-right">14 March 2018</span>
+										   			</h4>
+										   			<p class="star">
+										   				<span>
+										   					<i class="icon-star-full"></i>
+										   					<i class="icon-star-full"></i>
+										   					<i class="icon-star-full"></i>
+										   					<i class="icon-star-half"></i>
+										   					<i class="icon-star-empty"></i>
+									   					</span>
+									   					<span class="text-right"><a href="#" class="reply"><i class="icon-reply"></i></a></span>
+										   			</p>
+										   			<p>When she reached the first hills of the Italic Mountains, she had a last view back on the skyline of her hometown Bookmarksgrov</p>
+										   		</div>
+										   	</div>
+								   		</div>
+								   		<div class="col-md-4">
+								   			<div class="rating-wrap">
+									   			<h3 class="head">Give a Review</h3>
+									   			<div class="wrap">
+										   			<p class="star">
+										   				<span>
+										   					<i class="icon-star-full"></i>
+										   					<i class="icon-star-full"></i>
+										   					<i class="icon-star-full"></i>
+										   					<i class="icon-star-full"></i>
+										   					<i class="icon-star-full"></i>
+										   					(98%)
+									   					</span>
+									   					<span>20 Reviews</span>
+										   			</p>
+										   			<p class="star">
+										   				<span>
+										   					<i class="icon-star-full"></i>
+										   					<i class="icon-star-full"></i>
+										   					<i class="icon-star-full"></i>
+										   					<i class="icon-star-full"></i>
+										   					<i class="icon-star-empty"></i>
+										   					(85%)
+									   					</span>
+									   					<span>10 Reviews</span>
+										   			</p>
+										   			<p class="star">
+										   				<span>
+										   					<i class="icon-star-full"></i>
+										   					<i class="icon-star-full"></i>
+										   					<i class="icon-star-full"></i>
+										   					<i class="icon-star-empty"></i>
+										   					<i class="icon-star-empty"></i>
+										   					(70%)
+									   					</span>
+									   					<span>5 Reviews</span>
+										   			</p>
+										   			<p class="star">
+										   				<span>
+										   					<i class="icon-star-full"></i>
+										   					<i class="icon-star-full"></i>
+										   					<i class="icon-star-empty"></i>
+										   					<i class="icon-star-empty"></i>
+										   					<i class="icon-star-empty"></i>
+										   					(10%)
+									   					</span>
+									   					<span>0 Reviews</span>
+										   			</p>
+										   			<p class="star">
+										   				<span>
+										   					<i class="icon-star-full"></i>
+										   					<i class="icon-star-empty"></i>
+										   					<i class="icon-star-empty"></i>
+										   					<i class="icon-star-empty"></i>
+										   					<i class="icon-star-empty"></i>
+										   					(0%)
+									   					</span>
+									   					<span>0 Reviews</span>
+										   			</p>
+										   		</div>
+									   		</div>
+								   		</div>
+								   	</div>
+								    </div>
+								  </div>
+								</div>
+				         </div>
+						</div>
+					</div>
+				</div>-->
+		</div>
+	</div>
+
+
+	<script>
+		function addToCart() {
+			var productId = document.getElementById('productId').value;
+			var productName = document.getElementById('productName').value;
+			var productPrice = document.getElementById('productPrice').value;
+			var productImage = document.getElementById('productImage').value;
+			var quantity = document.getElementById('quantity').value;
+
+			// Get existing cart from localStorage or create new one
+			var cart = JSON.parse(localStorage.getItem('shoppingCart') || '[]');
+
+			// Check if product already exists in cart
+			var existingItem = cart.find(item => item.id === productId);
+
+			if (existingItem) {
+				// Update quantity if product exists
+				existingItem.quantity = parseInt(existingItem.quantity) + parseInt(quantity);
+			} else {
+				// Add new product to cart
+				cart.push({
+					id: productId,
+					name: productName,
+					price: productPrice,
+					image: productImage,
+					quantity: parseInt(quantity)
+				});
+			}
+
+			// Save cart to localStorage
+			localStorage.setItem('shoppingCart', JSON.stringify(cart));
+
+			// Show success message
+			alert('Product added to cart successfully!');
+
+			// Optional: Update cart count in header if you have one
+			updateCartCount();
+		}
+
+		function updateCartCount() {
+			var cart = JSON.parse(localStorage.getItem('shoppingCart') || '[]');
+			var totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+			var cartCountElement = document.getElementById('cartCount');
+			var cartCountGuestElement = document.getElementById('cartCountGuest');
+			if (cartCountElement) {
+				cartCountElement.textContent = totalItems;
+			}
+			if (cartCountGuestElement) {
+				cartCountGuestElement.textContent = totalItems;
+			}
+		}
+
+		function submitPay() {
+			var qtyInput = document.getElementById('quantity');
+			var hiddenQty = document.getElementById('hidden_quantity');
+			var val = parseInt(qtyInput.value);
+			var max = parseInt(qtyInput.getAttribute('max'));
+
+			if (isNaN(val) || val < 1) {
+				alert("Please enter a valid quantity (minimum 1).");
+				return;
+			}
+			if (val > max) {
+				alert("Quantity exceeds available stock (" + max + ").");
+				return;
+			}
+
+			hiddenQty.value = val;
+			document.getElementById('payment-form').submit();
+		}
+	</script>
+	{% include 'footer.html' %}

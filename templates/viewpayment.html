@@ -1,0 +1,67 @@
+
+{% load static %}
+{% include 'header.html' %}
+
+
+		<div class="breadcrumbs">
+			<div class="container">
+				<div class="row">
+					<div class="col">
+						<p class="bread"><span><a href="{% url 'home' %}">Home</a></span> / <span>Payment Details</span></p>
+					</div>
+				</div>
+			</div>
+		</div>
+
+
+		<div id="colorlib-contact">
+			<div class="container">
+			
+				<div class="row">
+					<div class="col-md-12">
+						<div class="contact-wrap">
+							<h3>Payment Details</h3>
+							{% if status %}
+							<div class="alert alert-success">
+								<strong>Success!</strong> {{ status }}
+							</div>
+							{% endif %}
+							<table class="table">
+							<tr>
+							<th>Product Name</th>
+							<th>Quantity</th>
+							<th>Rate</th>
+							<th>Card Name</th>
+							<th>Card Number</th>
+							<th>Expiry (M/Y)</th>
+							<th>Date</th>
+							<th>Track / Status</th>
+							</tr>
+							{% for i in result %}
+							<tr>
+							<td>{{i.productname}}</td>
+							<td>{{i.qty}}</td>
+							<td>₹{{i.rate}}</td>
+							<td>{{i.cardname}}</td>
+							<td>{{i.cardnumber}}</td>
+							<td>{{i.cardmonth}}/{{i.cardyear}}</td>
+							<td>{{i.date}}</td>
+							<td>
+								<a href="{% url 'track_specific' order_id=i.id %}" class="btn btn-sm btn-info" style="border-radius: 20px; font-size: 12px; padding: 5px 15px;">
+									<i class="icon-map-pin"></i> Track Order
+								</a>
+							</td>
+							
+							</tr>
+							{% endfor %}
+							</table>
+						</div>
+					</div>
+					<div class="col-md-6">
+						<div id="map" class="colorlib-map"></div>		
+					</div>
+				</div>
+			</div>
+		</div>
+{% include 'footer.html' %}
+

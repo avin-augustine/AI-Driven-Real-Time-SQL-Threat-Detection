@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+db.sqlite3
+*.pkl
+*.h5
+*.xml
+media/
+ML/models/
+ml_code/models/
+venv/
+.env

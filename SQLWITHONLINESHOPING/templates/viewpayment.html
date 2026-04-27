@@ -1,0 +1,104 @@
+{% load static %}
+{% include 'header.html' %}
+
+
+<div class="breadcrumbs">
+	<div class="container">
+		<div class="row">
+			<div class="col">
+				<p class="bread"><span><a href="{% url 'home' %}">Home</a></span> / <span>Payment Details</span></p>
+			</div>
+		</div>
+	</div>
+</div>
+
+
+<div id="colorlib-contact">
+	<div class="container"
+		style="border: 1px solid #e0e0e0; padding: 30px; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.05); background: white;">
+
+		<div class="row">
+			<div class="col-md-12">
+				<div class="contact-wrap">
+					<div style="text-align: center; margin-bottom: 30px;">
+						<div
+							style="width: 80px; height: 80px; background: #88c8bc; border-radius: 50%; margin: 0 auto 15px; display: flex; align-items: center; justify-content: center;">
+							<i class="fa fa-credit-card" style="font-size: 40px; color: white;"></i>
+						</div>
+						<h3 style="margin-bottom: 5px;">Payment History</h3>
+						<p style="color: #666;">View your past transactions</p>
+					</div>
+
+					<div class="table-responsive">
+						<table class="table table-bordered table-striped table-hover">
+							<thead class="thead-light">
+								<tr>
+									<th>Product Name</th>
+									<th>Quantity</th>
+									<th>Rate</th>
+									<th>Card Name</th>
+									<th>Card Number</th>
+									<th>Card Year</th>
+									<th>Date</th>
+									<th>Status</th>
+								</tr>
+							</thead>
+							<tbody>
+								{% for i in result %}
+								<tr>
+									<td style="vertical-align: middle; font-weight: 500;">{{i.productname}}</td>
+									<td style="vertical-align: middle; text-align: center;">{{i.qty}}</td>
+									<td style="vertical-align: middle;">₹{{i.rate}}</td>
+									<td style="vertical-align: middle;">{{i.cardname}}</td>
+									<td style="vertical-align: middle;">{{i.cardnumber}}</td>
+									<td style="vertical-align: middle;">{{i.cardyear}}</td>
+									<td style="vertical-align: middle;">{{i.date}}</td>
+									<td style="vertical-align: middle;">
+										{% if 'Failed' in i.status %}
+										<span class="badge badge-danger" style="padding: 8px 12px;">{{i.status}}</span>
+										{% else %}
+										<span class="badge badge-success"
+											style="padding: 8px 12px; background-color: #28a745;">Success</span>
+										{% endif %}
+									</td>
+								</tr>
+								{% empty %}
+								<tr>
+									<td colspan="8" class="text-center" style="padding: 30px;">
+										<i class="fa fa-info-circle"
+											style="font-size: 40px; color: #ddd; margin-bottom: 10px;"></i>
+										<p class="mb-0">No payment history found.</p>
+									</td>
+								</tr>
+								{% endfor %}
+							</tbody>
+						</table>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+<script>
+	// Check for payment success and clear cart
+	document.addEventListener('DOMContentLoaded', function () {
+		const urlParams = new URLSearchParams(window.location.search);
+		// If payment success flag is present OR user came from checkout page
+		if (urlParams.get('payment_success') === 'true' || document.referrer.includes('checkout')) {
+			// Show success alert
+			alert("Payment is successful!");
+			console.log("Clearing cart due to successful payment/checkout completion");
+			localStorage.removeItem('shoppingCart');
+
+			// Update cart count if header script runs
+			var cartCountAvailable = document.getElementById('cartCount');
+			var cartCountGuest = document.getElementById('cartCountGuest');
+			if (cartCountAvailable) cartCountAvailable.textContent = '0';
+			if (cartCountGuest) cartCountGuest.textContent = '0';
+
+			// Dispatch event for other listeners
+			window.dispatchEvent(new Event('storage'));
+		}
+	});
+</script>
+{% include 'footer.html' %}
